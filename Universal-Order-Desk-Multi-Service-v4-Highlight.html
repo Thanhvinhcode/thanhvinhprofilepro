@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal Order Desk – Tra cứu đơn đa dịch vụ</title>
+<style>
+:root{--navy:#101b36;--navy2:#18294e;--blue:#3868f5;--cyan:#25c4d8;--bg:#f3f6fc;--card:#fff;--ink:#18233b;--muted:#71809a;--line:#e6ebf4;--green:#119b70;--amber:#d58a16;--red:#d64a58;--shadow:0 12px 32px rgba(22,42,84,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.top{background:linear-gradient(115deg,var(--navy),var(--navy2) 68%,var(--accent));color:#fff;padding:23px max(18px,calc((100% - 1240px)/2));position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff18;border-radius:50%;right:8%;top:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.brand{display:flex;gap:13px;align-items:center;position:relative;z-index:1}.logo{height:46px;width:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 7px 20px #0003}
+h1{font-size:21px;letter-spacing:.2px;margin:0}.sub{color:#d1ddf8;font-size:12px;margin-top:3px}
+.wrap{max-width:1240px;margin:22px auto;padding:0 18px 45px}
+.toolbar,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.toolbar{padding:13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+button,.uploadbtn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+button:hover,.uploadbtn:hover{transform:translateY(-1px);filter:brightness(.98)}
+.primary{background:linear-gradient(110deg,var(--accent),var(--accent-dark));color:#fff;box-shadow:0 5px 12px #3868f533}.soft{background:#edf2ff;color:#315bd0}.plain{background:#f1f4f9;color:#45536d}.green{background:#e7f7f1;color:#11815e}
+.uploadbtn input{display:none}.push{flex:1}.fileinfo{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.stat{padding:15px 16px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;right:-25px;top:-28px;background:var(--tint)}
+.statlabel{color:var(--muted);font-size:12px;font-weight:650}.statnum{font-size:25px;font-weight:850;letter-spacing:-.7px;margin-top:4px}.statnote{font-size:11px;color:var(--muted)}
+.panel{overflow:hidden}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.panelhead h2{margin:0;font-size:15px}.count{color:var(--muted);font-size:12px}
+.filters{padding:13px 16px;display:grid;grid-template-columns:minmax(230px,1.8fr) minmax(155px,1fr) minmax(145px,1fr) auto;gap:9px;border-bottom:1px solid var(--line);background:#fbfcff}
+input,select{min-width:0;width:100%;border:1px solid #dfe5ef;border-radius:10px;padding:10px 11px;background:white;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus{border-color:#7e9cff;box-shadow:0 0 0 3px #3868f51a}
+.searchbox{position:relative}.searchbox span{position:absolute;left:11px;top:9px;color:#8090aa}.searchbox input{padding-left:34px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th{background:#f7f9fd;color:#697791;text-transform:uppercase;font-size:10px;letter-spacing:.55px;text-align:left;padding:12px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:12px 13px;border-bottom:1px solid #edf0f6;vertical-align:middle}tbody tr:hover{background:#f8faff}tbody tr:last-child td{border-bottom:0}
+.id{font-weight:800;color:var(--accent)}.customer{font-weight:750}.muted{color:var(--muted);font-size:12px}.qty{font-weight:800;font-variant-numeric:tabular-nums}.base{font-variant-numeric:tabular-nums;color:#53627c}
+.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:750;background:color-mix(in srgb,var(--accent) 10%,white);color:var(--accent-dark);white-space:nowrap}.status-new{background:#fff4df;color:#a66a0b}.status-done{background:#e6f7f0;color:#0c805a}.status-progress{background:#eaf1ff;color:#315bd0}.status-fail{background:#ffeded;color:#c33e4c}
+.link{color:var(--accent);text-decoration:none;max-width:180px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.link:hover{text-decoration:underline}
+.view{border:1px solid #dce5fb;background:#f3f6ff;color:#315bd0;padding:7px 10px}
+.empty{padding:45px 18px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+.foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.pager{display:flex;align-items:center;gap:6px}.pager button{padding:7px 10px;background:#f1f4f9;color:#40506a}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager .page{background:#eaf0ff;color:#315bd0}
+.modalback{position:fixed;inset:0;background:#101a30a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalback.show{display:flex}
+.modal{width:min(650px,100%);max-height:88vh;overflow:auto;background:white;border-radius:17px;box-shadow:0 25px 80px #0004}.modalhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modalhead h3{margin:0}.close{background:#f0f3f8;color:#43516a;padding:7px 10px}.details{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail{padding:11px 12px;border:1px solid var(--line);border-radius:11px;min-width:0}.detail.full{grid-column:1/-1}.detail label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.detail strong,.detail a{overflow-wrap:anywhere}.detail a{color:#315bd0}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters .searchbox{grid-column:1/-1}.push{display:none}}
+@media(max-width:480px){.stats{gap:8px}.stat{padding:12px}.statnum{font-size:22px}.filters{grid-template-columns:1fr}.filters .searchbox{grid-column:auto}.toolbar>*{flex:1}.toolbar .fileinfo{flex-basis:100%}.details{grid-template-columns:1fr}.detail.full{grid-column:auto}}
+@media print{body{background:#fff}.top,.toolbar,.filters,.foot,.view,.modalback{display:none!important}.wrap{margin:0;padding:0;max-width:none}.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{box-shadow:none;padding:8px}.statnum{font-size:16px}.panel{box-shadow:none;border:0}.panelhead{padding:8px 0}table{min-width:0;font-size:9px}th,td{padding:6px 5px}.link{color:#111;max-width:none;white-space:normal;overflow:visible}}
+
+/* Bố cục mở rộng cho nhiều loại dịch vụ */
+.tablewrap{overflow-x:auto;overscroll-behavior-x:contain}
+table{min-width:1420px;table-layout:auto}
+th,td{white-space:nowrap}
+td.package{font-weight:700;color:#4d5d7a;white-space:normal;min-width:115px}
+td.money{font-variant-numeric:tabular-nums;font-weight:650;color:#3e4d68}
+td.profit{color:#0b8a62;font-weight:800}
+.pill-vip{background:color-mix(in srgb,var(--accent) 12%,white);color:var(--accent-dark);border:1px solid color-mix(in srgb,var(--accent) 25%,white)}
+@media(max-width:760px){.tablewrap{margin:0}table{min-width:1320px}.toolbar{align-items:stretch}.fileinfo{flex-basis:100%}}
+@media print{table{min-width:0!important;font-size:8px}th,td{white-space:normal;padding:5px 4px}.tablewrap{overflow:visible}}
+
+/* Bộ màu giao diện có thể đổi ngay trong trang */
+:root{--accent:#3868f5;--accent-dark:#2854d9}
+body[data-theme="purple"]{--navy:#21163d;--navy2:#4c2d78;--accent:#8755df;--accent-dark:#6939bd;--cyan:#c09aff}
+body[data-theme="pink"]{--navy:#401b32;--navy2:#873e68;--accent:#e44f9a;--accent-dark:#c8327d;--cyan:#ff9fc9}
+body[data-theme="green"]{--navy:#12372f;--navy2:#1d6650;--accent:#169b70;--accent-dark:#087a55;--cyan:#66d7ad}
+body[data-theme="orange"]{--navy:#482718;--navy2:#94501f;--accent:#e88728;--accent-dark:#c96a12;--cyan:#ffc078}
+body[data-theme="dark"]{--navy:#090f1d;--navy2:#17233b;--accent:#5b8cff;--accent-dark:#3769df;--cyan:#58c9dc;--bg:#101827;--card:#182338;--ink:#edf3ff;--muted:#a5b2c8;--line:#2b3a55;--shadow:0 12px 32px rgba(0,0,0,.22)}
+body[data-theme="dark"] .filters{background:#1b2940}
+body[data-theme="dark"] input,body[data-theme="dark"] select{background:#111d30;color:var(--ink);border-color:#34435e}
+body[data-theme="dark"] th{background:#202e46;color:#b8c5dc;border-color:var(--line)}
+body[data-theme="dark"] td{border-color:#2b3a55}
+body[data-theme="dark"] tbody tr:hover{background:#202e46}
+body[data-theme="dark"] .soft,body[data-theme="dark"] .plain{background:#293953;color:#e5edff}
+body[data-theme="dark"] .status-new{background:#4a3a20;color:#ffd58a}
+body[data-theme="dark"] .status-done{background:#164b3c;color:#8ce5c1}
+body[data-theme="dark"] .status-progress{background:#263f6b;color:#b9d0ff}
+body[data-theme="dark"] .status-fail{background:#542c37;color:#ffb9c2}
+.theme-tools{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.theme-label{font-size:12px;font-weight:750;color:var(--muted);white-space:nowrap}
+.theme-tools select{width:auto;min-width:118px;padding:7px 9px;font-size:12px}
+.theme-tools input[type="color"]{width:35px;height:34px;padding:3px;cursor:pointer;border-radius:8px}
+
+/* Làm nổi bật các trường quan trọng để quét đơn nhanh */
+.stats .stat{border-top:3px solid var(--accent);transition:transform .18s,box-shadow .18s}
+.stats .stat:hover{transform:translateY(-2px);box-shadow:0 15px 32px rgba(22,42,84,.13)}
+.statnum{color:var(--accent-dark)}
+.panelhead h2{font-weight:850;letter-spacing:.1px}
+.importance-legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding:9px 16px;background:color-mix(in srgb,var(--accent) 4%,var(--card));border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:650}
+.importance-legend span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-blue{background:#4e7bf4}.dot-purple{background:#9a65db}.dot-green{background:#17a777}.dot-amber{background:#e3a12e}
+tbody tr{transition:background .15s,box-shadow .15s}
+tbody tr:hover{box-shadow:inset 3px 0 0 var(--accent)}
+.order-id{display:inline-flex;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--accent) 11%,var(--card));color:var(--accent-dark);font-weight:900;letter-spacing:.1px}
+.customer-highlight{font-weight:850;color:var(--ink);font-size:13px}
+.package-tag{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:8px;background:#f4edff;color:#7543b8;border:1px solid #e6d7ff;font-weight:800}
+.qty-badge{display:inline-flex;min-width:34px;justify-content:center;padding:5px 9px;border-radius:8px;background:#e8f7f1;color:#087b58;font-weight:900;font-variant-numeric:tabular-nums}
+.profit-badge{display:inline-flex;padding:5px 9px;border-radius:8px;background:#e1f7ed;color:#087b58;font-weight:900;white-space:nowrap}
+.status-new,.status-progress,.status-fail,.status-done{padding:5px 9px;font-weight:850}
+.status-new{box-shadow:inset 0 0 0 1px #f0d7a8}
+.status-progress{box-shadow:inset 0 0 0 1px #c9d8ff}
+.status-fail{box-shadow:inset 0 0 0 1px #ffc9cf}
+.status-done{box-shadow:inset 0 0 0 1px #bcebd8}
+td.money{font-variant-numeric:tabular-nums;font-weight:750}
+td.profit{color:#087b58}
+@media(max-width:760px){.importance-legend{gap:7px 12px}.importance-legend span{font-size:10px}}
+body[data-theme="dark"] .package-tag{background:#34264b;color:#e1c7ff;border-color:#51406d}
+body[data-theme="dark"] .qty-badge,body[data-theme="dark"] .profit-badge{background:#164b3c;color:#9ce8c9}
+body[data-theme="dark"] .order-id{background:#263e69;color:#c9d9ff}
+@media print{.importance-legend{display:none}.stats .stat{transform:none;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">OD</div><div><h1>UNIVERSAL ORDER DESK</h1><div class="sub">QUẢN LÝ TIKTOK · MEITU VIP · CAPCUT PRO · CÁC DỊCH VỤ KHÁC</div></div></div></header>
+<main class="wrap">
+ <section class="toolbar">
+  <label class="uploadbtn primary">↑ Tải file JSON<input id="file" type="file" accept=".json,application/json"></label>
+  <button class="soft" id="demo">Dùng dữ liệu mẫu</button>
+  <button class="green" id="csv" disabled>↓ Xuất Excel (CSV)</button>
+  <button class="plain" id="print" disabled>▣ In / Lưu PDF</button>
+  <span class="theme-tools"><span class="theme-label">🎨 Giao diện</span>
+   <select id="themeSelect" aria-label="Chọn màu giao diện">
+    <option value="blue">Xanh dương</option><option value="purple">Tím</option><option value="pink">Hồng</option>
+    <option value="green">Xanh lá</option><option value="orange">Cam</option><option value="dark">Tối</option><option value="custom">Màu tự chọn</option>
+   </select>
+   <input id="accentPicker" type="color" value="#3868f5" title="Chọn màu chủ đạo" aria-label="Chọn màu chủ đạo">
+  </span>
+  <span class="push"></span><span class="fileinfo" id="fileinfo">Chưa tải dữ liệu</span>
+ </section>
+ <section class="stats">
+  <div class="stat" style="--tint:#eaf0ff"><div class="statlabel">TỔNG ĐƠN HÀNG</div><div class="statnum" id="sTotal">0</div><div class="statnote">Tất cả đơn trong tệp</div></div>
+  <div class="stat" style="--tint:#fff2db"><div class="statlabel">TỔNG SỐ LƯỢNG</div><div class="statnum" id="sQty">0</div><div class="statnote">Cộng số lượng các đơn</div></div>
+  <div class="stat" style="--tint:#e5f7ef"><div class="statlabel">ĐÃ HOÀN THÀNH</div><div class="statnum" id="sDone">0</div><div class="statnote">Theo trạng thái đơn</div></div>
+  <div class="stat" style="--tint:#eaf1ff"><div class="statlabel">MỚI / ĐANG XỬ LÝ</div><div class="statnum" id="sOpen">0</div><div class="statnote">Chưa hoàn tất</div></div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>Danh sách đơn hàng</h2><span class="count" id="shown">Chưa có dữ liệu</span><span class="push"></span><span class="muted">Nhấn “Chi tiết” để xem toàn bộ đơn</span></div>
+  <div class="filters">
+   <div class="searchbox"><span>⌕</span><input id="q" placeholder="Tìm mã đơn, tên Zalo, tên khách, dịch vụ, gói VIP, username, gói VIP, giá nhập, giá bán hoặc ghi chú..." disabled></div>
+   <select id="cat" disabled><option value="">Tất cả dịch vụ</option></select>
+   <select id="status" disabled><option value="">Tất cả trạng thái</option></select>
+   <select id="per" aria-label="Số đơn mỗi trang"><option value="25">25 đơn / trang</option><option value="50" selected>50 đơn / trang</option><option value="100">100 đơn / trang</option></select>
+  </div>
+  <div class="importance-legend">
+   <span><i class="legend-dot dot-blue"></i> Mã đơn / khách hàng</span>
+   <span><i class="legend-dot dot-purple"></i> Dịch vụ / gói VIP</span>
+   <span><i class="legend-dot dot-green"></i> Số lượng / lợi nhuận</span>
+   <span><i class="legend-dot dot-amber"></i> Trạng thái cần chú ý</span>
+  </div>
+  <div class="tablewrap">
+   <table><thead><tr><th>Mã đơn</th><th>Khách hàng / Zalo</th><th>Dịch vụ</th><th>Gói / thời hạn</th><th>Gốc TikTok</th><th>Số lượng</th><th>Giá nhập</th><th>Giá bán</th><th>Lãi dự kiến</th><th>Link / tài khoản</th><th>Trạng thái</th><th>Ngày tạo</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="13"><div class="empty"><b>Chưa có đơn hàng</b>Tải JSON TikTok, Facebook, Meitu VIP, CapCut Pro hoặc dịch vụ khác. Trường không có trong từng dịch vụ sẽ để trống.</div></td></tr></tbody></table>
+  </div>
+  <div class="foot"><span id="range">0 đơn</span><div class="pager"><button id="prev" disabled>← Trước</button><span id="page" class="page">1 / 1</span><button id="next" disabled>Tiếp →</button></div></div>
+ </section>
+</main>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h3 id="mtitle">Chi tiết đơn hàng</h3><button class="close" id="close">Đóng ✕</button></div><div class="details" id="details"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);let orders=[],categories=[],filtered=[],page=1,sourceName='';
+const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+function date(s){if(!s)return '—';let d=new Date(s);return isNaN(d)?s:d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function urlName(u){try{return '@'+new URL(u).pathname.split('/').filter(Boolean)[0]}catch{return u||'—'}}
+function statusClass(s){s=(s||'').toLowerCase();if(s.includes('hoàn thành')||s.includes('hoan thanh')||s.includes('complete')||s.includes('done'))return 'status-done';if(s.includes('thất bại')||s.includes('failed')||s.includes('lỗi'))return 'status-fail';if(s.includes('xử lý')||s.includes('processing'))return 'status-progress';return 'status-new'}
+function normalize(obj){
+ const normKey=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const pick=(o,keys)=>{
+  if(!o||typeof o!=='object')return undefined;
+  const entries=Object.entries(o),wanted=keys.map(normKey);
+  for(const k of wanted){const hit=entries.find(([key])=>normKey(key)===k);if(hit&&hit[1]!==undefined&&hit[1]!==null&&hit[1]!=='')return hit[1]}
+  return undefined;
+ };
+ const asArray=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
+ const root=obj&&typeof obj==='object'?obj:{};
+ const db=root.db&&typeof root.db==='object'?root.db:root;
+ let rawOrders;
+ // Giữ nguyên đường đọc gốc của TikTok/OrderDesk: db.orders.
+ if(Array.isArray(db.orders))rawOrders=db.orders;
+ if(!rawOrders){
+  const directKeys=['orders','orderList','order_list','donhang','danhsachdon','items','records','results','data'];
+  for(const key of directKeys){
+   const v=pick(db,[key])??pick(root,[key]);
+   if(Array.isArray(v)){rawOrders=v;break}
+   if(v&&typeof v==='object'){
+    for(const inner of ['orders','items','records','results','list','data']){
+     const nested=pick(v,[inner]);if(Array.isArray(nested)){rawOrders=nested;break}
+    }
+    if(rawOrders)break;
+   }
+  }
+ }
+ if(!rawOrders){
+  const queue=[root],seen=new Set();let found=null;
+  while(queue.length&&!found){
+   const cur=queue.shift();if(!cur||typeof cur!=='object'||seen.has(cur))continue;seen.add(cur);
+   if(Array.isArray(cur)){
+    if(cur.length&&cur.some(x=>x&&typeof x==='object'&&pick(x,['zalo','customer','link','url','quantity','qty','orderId','maDon','pid','pkg'])!==undefined)){found=cur;break}
+    continue;
+   }
+   for(const [k,v] of Object.entries(cur)){
+    if(v&&typeof v==='object'){
+     if(['orders','orderlist','order_list','donhang','danhsachdon','items','records','results'].includes(normKey(k))&&Array.isArray(v)){found=v;break}
+     queue.push(v);
+    }
+   }
+  }
+  rawOrders=found;
+ }
+ if(!Array.isArray(rawOrders))throw Error('Không tìm thấy danh sách đơn hàng. Hãy chọn file JSON có danh sách orders.');
+ // Pink VIP Manager lưu tên sản phẩm trong db.products, đơn tham chiếu bằng pid.
+ const rawProducts=asArray(pick(db,['products'])??pick(root,['products']));
+ const productMap={};
+ rawProducts.forEach(p=>{
+  if(p&&typeof p==='object'){
+   const id=pick(p,['id','productId','product_id','code']);
+   const name=pick(p,['name','title','label','productName','serviceName']);
+   if(id!==undefined&&name!==undefined)productMap[String(id)]=String(name);
+  }
+ });
+ const rawCats=asArray(pick(db,['categories','category','danhmuc','services'])??pick(root,['categories','category','danhmuc','services']));
+ const cmap={};
+ rawCats.forEach(c=>{if(c&&typeof c==='object'){const id=pick(c,['id','categoryId','category_id','code']);const name=pick(c,['name','title','label','ten','serviceName','productName']);if(id!==undefined&&name)cmap[String(id)]=String(name)}});
+ const get=(o,keys,def='')=>pick(o,keys)??def;
+ const num=(v)=>{if(v===undefined||v===null||v==='')return '';if(typeof v==='number')return v;let t=String(v).trim().replace(/\s/g,'').replace(/[₫đ]/gi,'');if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else t=t.replace(',','.');const n=Number(t);return Number.isFinite(n)?n:v};
+ orders=rawOrders.filter(o=>o&&typeof o==='object').map((o,i)=>{
+  const pid=get(o,['pid','productId','product_id']);
+  const catId=get(o,['category','categoryId','category_id','serviceId','service_id','danhmuc','loai']);
+  const catName=get(o,['categoryName','category_name','service','serviceName','service_name','product','productName','product_name','dichvu','tenDichVu','tenSanPham']);
+  const resolvedProduct=productMap[String(pid)]||'';
+  const isPink=pid!==''||get(o,['pkg','package','plan','goi'])!==''||get(o,['cost','price','profit'])!=='';
+  const link=get(o,['link','url','profileUrl','profile_url','targetUrl','target_url','accountLink','account_link','username','userName','taiKhoan','duongDan']);
+  const status=get(o,['status','state','orderStatus','order_status','trangthai'],'Chưa cập nhật');
+  const created=get(o,['createdAt','created_at','created','createTime','create_time','date','orderDate','order_date','ngayTao','thoiGianTao']);
+  const zalo=get(o,['zalo','customer','customerName','customer_name','name','buyer','buyerName','buyer_name','tenKhach','khachHang','usernameZalo']);
+  const id=get(o,['id','orderId','order_id','code','orderCode','order_code','maDon','ma_don'],i+1);
+  const pkg=get(o,['pkg','package','plan','goi','goiVip','thoiHan','duration','term','packageName','package_name','productPackage'],'');
+  const base=num(get(o,['base','initial','initialValue','initial_value','startCount','start_count','origin','goc','soGoc'],''));
+  const quantity=num(get(o,['quantity','qty','amount','count','number','buyQuantity','buy_quantity','soLuong','muaBaoNhieu'],1));
+  const service=catName||resolvedProduct||cmap[String(catId)]||catId||(isPink?'Dịch vụ VIP':'Chưa phân loại');
+  return {...o,id:String(id),zalo:String(zalo??''),base,quantity,link:String(link??''),status:String(status??'Chưa cập nhật'),createdAt:created??'',updatedAt:get(o,['updatedAt','updated_at','modifiedAt','modified_at'],''),_category:String(service),_package:String(pkg||''),_productId:String(pid||''),_cost:num(get(o,['cost','unitCost','purchasePrice','buyPrice','giaNhap'],'')),_price:num(get(o,['price','unitPrice','sellingPrice','sellPrice','giaBan'],'')),_sourceType:isPink?'Meitu / CapCut / VIP':'TikTok / OrderDesk',_raw:o};
+ });
+ categories=rawCats;
+ const appName=root.app||root.name||root.title||'Tệp JSON đa dịch vụ';
+ sourceName=`${appName}${root.version!==undefined?' · bản '+root.version:''}`;
+ $('fileinfo').textContent=`${sourceName} · ${orders.length.toLocaleString('vi-VN')} đơn · ${rawProducts.length?rawProducts.length+' sản phẩm':''}`;
+ ['q','cat','status','csv','print'].forEach(id=>$(id).disabled=false);
+ $('cat').innerHTML='<option value="">Tất cả dịch vụ</option>'+[...new Set(orders.map(o=>o._category))].map(c=>`<option>${safe(c)}</option>`).join('');
+ $('status').innerHTML='<option value="">Tất cả trạng thái</option>'+[...new Set(orders.map(o=>o.status||'Chưa có trạng thái'))].map(s=>`<option>${safe(s)}</option>`).join('');
+ updateStats();filter();
+}
+function updateStats(){
+ $('sTotal').textContent=fmt(orders.length);
+ $('sQty').textContent=fmt(orders.reduce((a,o)=>a+(Number(o.quantity)||0),0));
+ const done=orders.filter(o=>statusClass(o.status)==='status-done').length;
+ $('sDone').textContent=fmt(done);$('sOpen').textContent=fmt(orders.length-done);
+}
+function filter(){
+ const q=$('q').value.trim().toLocaleLowerCase('vi');
+ const cat=$('cat').value,st=$('status').value;
+ filtered=orders.filter(o=>{
+  const hay=[o.id,o.zalo,o.link,urlName(o.link),o.status,o.note,o._category,o.base,o.quantity,o.createdAt,o._package,o._cost,o._price,o._productId].join(' ').toLocaleLowerCase('vi');
+  return (!q||hay.includes(q))&&(!cat||o._category===cat)&&(!st||o.status===st);
+ });
+ page=1;render();
+}
+function render(){
+ const size=Number($('per').value),pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(page,pages);
+ const start=(page-1)*size,items=filtered.slice(start,start+size);
+ $('rows').innerHTML=items.length?items.map(o=>{
+ const vip=o._sourceType==='Meitu / CapCut / VIP';
+ const moneyCell=v=>v!==''&&v!==null&&v!==undefined?fmt(v)+'đ':'—';
+ const profit=(Number(o._price)||0)-(Number(o._cost)||0);
+ return `<tr>
+ <td class="id"><span class="order-id">#${safe(o.id)}</span></td>
+ <td><div class="customer customer-highlight">${safe(o.zalo||'Chưa có tên')}</div><div class="muted">${vip?'Khách mua dịch vụ số':'Khách đặt qua Zalo'}</div></td>
+ <td><span class="pill ${vip?'pill-vip':''}">${safe(o._category)}</span></td>
+ <td class="package">${o._package?`<span class="package-tag">✦ ${safe(o._package)}</span>`:'—'}</td>
+ <td class="base">${o.base!==''&&o.base!==null&&o.base!==undefined?safe(o.base):'—'}</td>
+ <td class="qty"><span class="qty-badge">${fmt(o.quantity)}</span></td>
+ <td class="money">${vip?moneyCell(o._cost):'—'}</td>
+ <td class="money">${vip?moneyCell(o._price):'—'}</td>
+ <td class="money profit">${vip&&o._cost!==''&&o._price!==''?`<span class="profit-badge">+ ${moneyCell(profit*Number(o.quantity||1))}</span>`:'—'}</td>
+ <td>${o.link?`<a class="link" href="${safe(o.link)}" target="_blank" rel="noopener">${safe(urlName(o.link))}</a>`:'—'}</td>
+ <td><span class="pill ${statusClass(o.status)}">${safe(o.status||'Chưa cập nhật')}</span></td>
+ <td class="muted">${date(o.createdAt)}</td>
+ <td><button class="view" data-id="${safe(o.id)}">Chi tiết</button></td></tr>`;
+}).join(''):`<tr><td colspan="13"><div class="empty"><b>Không tìm thấy đơn phù hợp</b>Thử từ khóa khác hoặc bỏ bớt bộ lọc.</div></td></tr>`;
+ $('shown').textContent=`Tìm thấy ${fmt(filtered.length)} / ${fmt(orders.length)} đơn`;
+ $('range').textContent=filtered.length?`Đang xem ${fmt(start+1)}–${fmt(Math.min(start+size,filtered.length))} trên ${fmt(filtered.length)} đơn`:'0 đơn';
+ $('page').textContent=`${page} / ${pages}`;$('prev').disabled=page<=1;$('next').disabled=page>=pages;
+ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>detail(b.dataset.id));
+}
+function detail(id){
+ const o=orders.find(x=>String(x.id)===String(id));if(!o)return;
+ $('mtitle').textContent='Chi tiết đơn hàng #'+o.id;
+ const known=[['Mã đơn hàng',o.id],['Tên khách hàng / Zalo',o.zalo],['Dịch vụ / sản phẩm',o._category],['Gói / thời hạn',o._package],['Gốc ban đầu (TikTok)',o.base],['Số lượng',o.quantity],['Giá nhập / đơn vị',o._cost],['Giá bán / đơn vị',o._price],['Thành tiền',o._price!==''?Number(o._price||0)*Number(o.quantity||1):''],['Tổng nhập',o._cost!==''?Number(o._cost||0)*Number(o.quantity||1):''],['Lãi dự kiến',o._price!==''&&o._cost!==''?(Number(o._price)-Number(o._cost))*Number(o.quantity||1):''],['Trạng thái',o.status],['Đường dẫn / tài khoản',o.link],['Ngày tạo',date(o.createdAt)],['Cập nhật lần cuối',date(o.updatedAt)]];
+ const raw=o._raw||o;
+ const used=new Set(['id','zalo','base','quantity','link','status','createdat','updatedat','_category','_raw','pid','pkg','qty','cost','price']);
+ const extras=Object.entries(raw).filter(([k,v])=>!used.has(String(k).toLowerCase())&&v!==''&&v!==null&&v!==undefined&&typeof v!=='object');
+ const fields=[...known,...extras.map(([k,v])=>[k,v])].filter(([k,v])=>v!==''&&v!==null&&v!==undefined);
+ $('details').innerHTML=fields.map(([k,v])=>`<div class="detail ${String(k).toLowerCase().includes('link')||String(k).toLowerCase().includes('ghi chú')?'full':''}"><label>${safe(k)}</label><strong>${/^https?:\/\//i.test(String(v??''))?`<a href="${safe(v)}" target="_blank" rel="noopener">${safe(v)}</a>`:safe(v??'—')}</strong></div>`).join('');
+ $('modal').classList.add('show');
+}
+
+
+// Đổi bảng màu: lưu riêng trên thiết bị, không ảnh hưởng dữ liệu đơn hàng.
+const THEME_KEY='universal_order_desk_theme_v1';
+const THEME_COLORS={blue:'#3868f5',purple:'#8755df',pink:'#e44f9a',green:'#169b70',orange:'#e88728',dark:'#5b8cff'};
+function setTheme(name,customColor){
+ const valid=['blue','purple','pink','green','orange','dark','custom'];
+ const theme=valid.includes(name)?name:'blue';
+ document.body.dataset.theme=theme==='custom'?'blue':theme;
+ if(theme==='custom'){
+  const color=customColor||'#3868f5';
+  document.documentElement.style.setProperty('--accent',color);
+  document.documentElement.style.setProperty('--accent-dark',shadeColor(color,-22));
+ }else{
+  document.documentElement.style.removeProperty('--accent');
+  document.documentElement.style.removeProperty('--accent-dark');
+ }
+ const picker=$('accentPicker'),select=$('themeSelect');
+ if(picker)picker.value=customColor||THEME_COLORS[theme]||'#3868f5';
+ if(select)select.value=theme;
+ try{localStorage.setItem(THEME_KEY,JSON.stringify({name:theme,color:picker?picker.value:(customColor||'#3868f5')}))}catch(e){}
+}
+function shadeColor(hex,percent){
+ const n=parseInt(String(hex).replace('#',''),16);if(!Number.isFinite(n))return '#2854d9';
+ const f=v=>Math.max(0,Math.min(255,Math.round(v*(100+percent)/100)));
+ return '#'+[f((n>>16)&255),f((n>>8)&255),f(n&255)].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(THEME_KEY)||'null');
+ setTheme(saved?.name||'blue',saved?.color||undefined);
+}catch(e){setTheme('blue')}
+$('themeSelect').onchange=()=>setTheme($('themeSelect').value,$('accentPicker').value);
+$('accentPicker').oninput=()=>setTheme('custom',$('accentPicker').value);
+
+$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{normalize(JSON.parse(r.result))}catch(err){alert('Không đọc được file: '+err.message)}};r.readAsText(f,'UTF-8')};
+['q','cat','status'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',filter));
+$('per').onchange=()=>{page=1;render()};$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('print').onclick=()=>window.print();
+$('csv').onclick=()=>{
+ const cols=[['id','Mã đơn'],['zalo','Tên khách hàng / Zalo'],['_category','Dịch vụ / sản phẩm'],['_package','Gói / thời hạn'],['base','Gốc'],['quantity','Số lượng'],['_cost','Giá nhập'],['_price','Giá bán'],['link','Đường dẫn / tài khoản'],['status','Trạng thái'],['note','Ghi chú'],['createdAt','Ngày tạo'],['updatedAt','Cập nhật lần cuối']];
+ const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ const content='\ufeff'+[cols.map(c=>q(c[1])).join(','),...filtered.map(o=>cols.map(c=>q(o[c[0]]??'')).join(','))].join('\r\n');
+ const blob=new Blob([content],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='danh-sach-don-da-dich-vu.csv';a.click();URL.revokeObjectURL(u);
+};
+$('demo').onclick=()=>normalize({app:'OrderDeskPro',version:1,db:{categories:[{id:'c0',name:'TikTok Follow'},{id:'c1',name:'Facebook Follow'},{id:'c2',name:'TikTok Tim'}],orders:[
+{id:'7',category:'c0',zalo:'Nguyễn Thị Tú',base:10,quantity:300,link:'https://www.tiktok.com/@thu.tr9192',status:'Mới nhận',note:'Nhập bằng Dán thông minh',createdAt:'2026-12-11T20:47:33',updatedAt:'2026-12-11T20:47:33'},
+{id:'6',category:'c0',zalo:'Nguyễn Thịnh',base:400,quantity:2000,link:'https://www.tiktok.com/@mgi_ta_6_6',status:'Mới nhận',note:'Nhập bằng Dán thông minh',createdAt:'2026-12-11T18:13:30',updatedAt:'2026-12-11T18:13:30'},
+{id:'4',category:'c0',zalo:'Thanh Trí - Ô Tô Bình Dương',base:4,quantity:100,link:'https://www.tiktok.com/@cm.vin.kia.mazda',status:'Mới nhận',note:'Nhập bằng Dán thông minh',createdAt:'2026-12-11T18:11:15',updatedAt:'2026-12-11T18:11:15'}] }});
+</script>
+</body></html>
