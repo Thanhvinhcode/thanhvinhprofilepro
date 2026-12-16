@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b74de">
+<title>Nhật ký công tác</title>
+<style>
+:root{--blue:#0879e8;--blue2:#0aa5e8;--bg:#f3f6fb;--card:#fff;--ink:#172334;--muted:#718096;--line:#e6ebf2;--green:#159b69;--red:#d9485f;--shadow:0 8px 24px rgba(22,48,82,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;padding:24px 18px 22px;border-radius:0 0 22px 22px}
+.top{max-width:1050px;margin:auto}.brand{font-size:12px;opacity:.85;letter-spacing:1.3px;font-weight:700}.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}h1{font-size:25px;margin:0;font-weight:800}.today{font-size:13px;opacity:.9;margin-top:5px}
+.wrap{max-width:1050px;margin:18px auto;padding:0 14px 40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-2px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:var(--shadow)}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;display:block;margin-top:3px}
+.tabs{display:flex;gap:8px;margin:18px 0 13px}.tab{border:1px solid var(--line);background:#fff;color:#516174;padding:10px 15px;border-radius:12px;font-weight:700}.tab.active{background:#e7f2ff;border-color:#b9d9ff;color:#086bd0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#42536a}input,textarea,select{width:100%;border:1px solid #dce4ee;border-radius:11px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none}input:focus,textarea:focus,select:focus{border-color:#65aaf3;box-shadow:0 0 0 3px #e8f3ff}textarea{min-height:92px;resize:vertical}.readonly{background:#f6f8fb;color:#63748a}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:#edf4fc;color:#1769bb}.danger{background:#fff0f1;color:var(--red)}.ghost{background:#fff;border:1px solid var(--line);color:#4b5d72}
+.toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px;margin-bottom:12px}.entry{border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:10px;background:#fff}.entrytop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.entry h3{font-size:16px;margin:0 0 5px}.meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#eaf5ff;color:#0872d7;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;margin:6px 5px 0 0}.pill.done{background:#e8f8f0;color:#13865c}.bodytext{white-space:pre-wrap;margin:11px 0 0;color:#35465b;overflow-wrap:anywhere}.entryactions{display:flex;gap:7px;margin-top:11px}.entryactions button{padding:7px 10px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}.savehint{font-size:12px;color:var(--green);margin-left:auto;align-self:center}.backuprow{display:flex;gap:8px;flex-wrap:wrap}.filelabel{display:inline-flex;align-items:center;gap:7px}.filelabel input{display:none}
+footer{text-align:center;color:#91a0b2;font-size:11px;padding:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.headrow{align-items:flex-start}h1{font-size:22px}.panel{padding:14px}.wrap{padding-left:11px;padding-right:11px}}
+
+/* Personal-first redesign */
+:root{
+ --blue:#1769e8;--blue2:#20a4e8;--bg:#f4f7fc;--card:#fff;
+ --ink:#182438;--muted:#718096;--line:#e5ebf4;--green:#12845b;
+ --red:#d9485f;--shadow:0 10px 28px rgba(24,54,96,.075);
+}
+body{background:linear-gradient(180deg,#edf5ff 0,#f6f8fc 280px,#f6f8fc 100%);color:var(--ink);font-size:15px}
+header{padding:25px 20px 30px;border-radius:0 0 28px 28px;background:linear-gradient(120deg,#125bd4 0%,#1689eb 58%,#19b3df 100%);box-shadow:0 12px 30px rgba(15,103,210,.18)}
+.top{max-width:1000px}.brand{font-size:11px;letter-spacing:1.7px;font-weight:800}.headrow{margin-top:10px}h1{font-size:29px;letter-spacing:-.7px}.today{font-size:14px;margin-top:7px}.hero-icon{width:54px;height:54px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:27px;border:1px solid rgba(255,255,255,.2)}
+.wrap{max-width:1000px;margin:22px auto;padding:0 18px 48px}
+.stats{gap:13px}.stat{border:1px solid #e7edf6;border-radius:18px;padding:17px 18px;box-shadow:0 6px 20px rgba(30,58,100,.055);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;right:-16px;top:-17px;background:#edf5ff}
+.stat small{font-size:12px;font-weight:700;color:#738198}.stat strong{font-size:29px;line-height:1.15;margin-top:7px;color:#172b49;position:relative;z-index:1}
+.tabs{display:grid;grid-template-columns:1.1fr 1fr 1fr .9fr .9fr;gap:9px;margin:21px 0 14px;padding:6px;background:#e9eff8;border:1px solid #e0e8f3;border-radius:17px}
+.tab{min-height:47px;border:1px solid transparent;background:transparent;color:#627189;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;transition:.15s}
+.tab.active{background:#fff;color:#155fce;border-color:#e2eaf5;box-shadow:0 3px 10px rgba(30,60,100,.08)}
+.tab.quick-tab{background:#1769e8;color:#fff;box-shadow:0 5px 13px rgba(23,105,232,.22)}
+.tab.quick-tab.active{background:#0e55c5;color:#fff}
+.panel{background:#fff;border:1px solid #e5ebf4;border-radius:21px;padding:22px;box-shadow:0 8px 26px rgba(24,54,96,.055);margin-bottom:15px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.panel h2{font-size:20px;letter-spacing:-.35px;margin:2px 0 0}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#8492a8}
+.section-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#edf5ff;font-size:21px;flex-shrink:0}
+.quick-icon{background:#fff3dc}
+.grid{gap:15px}.field{gap:7px}label{font-size:13px;font-weight:800;color:#34445c}
+input,textarea,select{border:1.5px solid #dfe6f0;border-radius:12px;padding:13px 14px;min-height:47px;font-size:15px;background:#fbfcfe;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:#5b9af1;box-shadow:0 0 0 4px #eaf3ff;background:#fff}
+textarea{min-height:115px;line-height:1.55}.readonly{background:#f0f4fa;color:#64748b;font-weight:700}
+#quickView{border:2px solid #b9d7ff;background:linear-gradient(180deg,#fafdff,#fff 48%);box-shadow:0 10px 30px rgba(23,105,232,.09)}
+#quickView>p{font-size:14px;line-height:1.6;margin-bottom:15px}
+#quickText{min-height:220px;height:220px;max-height:65vh;overflow-y:auto;background:#fff;border:2px dashed #b6cce8;font-size:15px;line-height:1.65}
+#quickText:focus{border-style:solid}
+#parseQuick{min-height:49px;padding:12px 22px;font-size:15px;box-shadow:0 6px 15px rgba(23,105,232,.2)}
+.actions{gap:10px;margin-top:17px}.btn{min-height:43px;border-radius:12px;padding:11px 17px;font-weight:800;transition:transform .12s,filter .12s}.btn:active{transform:scale(.98)}
+.primary{background:linear-gradient(120deg,#1769e8,#168ce8);color:#fff;box-shadow:0 5px 14px rgba(23,105,232,.16)}
+.secondary{background:#eaf3ff;color:#1763c5}.ghost{background:#fff;border:1px solid #dfe6f0;color:#50627a}.danger{background:#fff0f2;color:#c73e55}
+#saveBtn{min-width:180px;min-height:49px;font-size:15px}
+.notice{font-size:12px;color:#8290a4;line-height:1.6;margin-top:14px}
+.savehint{font-weight:800}
+.toolbar{grid-template-columns:1.6fr .8fr .9fr;gap:10px;margin:4px 0 15px}
+.entry{border:1px solid #e4eaf3;border-radius:17px;padding:17px;margin-top:12px;box-shadow:0 4px 14px rgba(25,52,88,.035)}
+.entry h3{font-size:16px;line-height:1.4;color:#1d2e48}.meta{font-size:12px;color:#7b899d;line-height:1.5}
+.pill{font-size:11px;padding:5px 10px;border-radius:8px;background:#edf5ff;color:#1769ce}.pill.done{background:#e8f7ef;color:#12845b}
+.bodytext{font-size:14px;line-height:1.65;color:#3c4b61;margin-top:10px}
+.entryactions button{min-width:72px}
+.empty{background:#f7faff;border:1px dashed #d8e2ef;border-radius:14px}
+#backupView .backuprow{gap:10px}#backupView .notice{background:#fff9e9;border:1px solid #f4e5b7;padding:12px 14px;border-radius:12px;color:#806a36}
+footer{font-size:11px;color:#9aa6b7;padding:22px}
+@media(max-width:640px){
+ header{padding:22px 17px 27px;border-radius:0 0 23px 23px}
+ h1{font-size:25px}.wrap{margin:15px auto;padding:0 12px 34px}
+ .stats{gap:8px}.stat{padding:13px 11px;border-radius:15px}.stat small{font-size:10px;line-height:1.3}.stat strong{font-size:24px}
+ .tabs{grid-template-columns:1fr 1fr;gap:7px;padding:6px;margin:16px 0 12px}
+ .tab{min-height:45px;font-size:12px;padding:9px 7px}
+ .panel{padding:16px;border-radius:18px}
+ .panel h2{font-size:18px}.section-heading{margin-bottom:15px}
+ .grid{gap:13px}.field.full{grid-column:auto}
+ input,textarea,select{min-height:48px;padding:12px;font-size:15px}
+ textarea{min-height:105px}
+ #quickText{min-height:210px}
+ .actions{display:flex}.actions .primary{flex:1}
+ #saveBtn{width:100%}
+ .toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}
+ .entry{padding:14px}.entryactions button{flex:1}
+ .backuprow>*{width:100%;justify-content:center;text-align:center}
+}
+
+
+.reminder-panel{border:1px solid #f1d9a2;background:linear-gradient(120deg,#fff9e9,#fff);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:none}
+.reminder-panel.show{display:block}.reminder-title{font-size:13px;font-weight:900;color:#8a641d;margin-bottom:7px}
+.reminder-item{font-size:13px;color:#5f4b28;padding:5px 0;border-top:1px solid rgba(190,145,60,.15)}
+.reminder-item strong{color:#7a4d08}.reminder-item.overdue strong{color:#c0394b}
+.smart-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.smart-chip{border:1px solid #dce6f3;background:#fff;color:#64748b;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.smart-chip.active{background:#e8f2ff;color:#1769d2;border-color:#bcd8ff}
+.copy-report{margin-left:auto;padding:8px 12px;font-size:12px;min-height:36px}
+.entry.overdue-entry{border-color:#f0c3c9;background:#fffdfd}
+.due-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800;background:#fff2d8;color:#946313}
+.due-label.overdue{background:#ffe9ec;color:#c0394b}
+@media(max-width:640px){.smart-tools{gap:6px}.smart-chip{padding:8px 10px}.copy-report{width:100%;margin-left:0}.stat:nth-child(4){grid-column:1/-1}}
+
+
+:root{--accent:#7654a8;--accent-dark:#5d3c91;--accent-soft:#f1eafb;--accent-line:#d9c8ee;--accent-glow:rgba(118,84,168,.18);--bg:#f7f5fa;--card:#fff;--ink:#282334;--muted:#81798e;--line:#ebe6f0;--shadow:0 12px 32px rgba(48,35,67,.075)}
+body{background:radial-gradient(ellipse at 12% 0%,#f1eafb 0,transparent 34%),linear-gradient(180deg,#f8f5fb,#f7f6f9 420px);color:var(--ink)}
+header{background:linear-gradient(125deg,#56377f,#7654a8 55%,#a17bc7);box-shadow:0 14px 35px rgba(86,55,127,.22)}
+.primary{background:linear-gradient(120deg,var(--accent-dark),var(--accent));box-shadow:0 6px 16px var(--accent-glow)}
+.secondary,.tab.active,.smart-chip.active{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--accent-line)}
+.tab.quick-tab{background:linear-gradient(120deg,var(--accent-dark),var(--accent));box-shadow:0 6px 16px var(--accent-glow)}
+.tab.quick-tab.active{background:var(--accent-dark)}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+#quickView{border-color:var(--accent-line);box-shadow:0 12px 30px var(--accent-glow)}
+#quickText{border-color:var(--accent-line)}
+.pill{background:var(--accent-soft);color:var(--accent-dark)}
+.section-icon{background:var(--accent-soft)}
+.theme-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 15px;margin:16px 0 12px;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 16px rgba(40,35,55,.035)}
+.theme-bar strong{display:block;font-size:13px}.theme-bar small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.theme-options{display:flex;gap:10px;align-items:center}.theme-dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:3px;background:transparent;cursor:pointer}.theme-dot i{display:block;width:100%;height:100%;border-radius:50%;background:var(--swatch)}.theme-dot.active{border-color:var(--ink);transform:scale(1.08)}
+.theme-dot[data-theme="plum"]{--swatch:#7654a8}.theme-dot[data-theme="rose"]{--swatch:#d46f91}.theme-dot[data-theme="amber"]{--swatch:#d18a32}.theme-dot[data-theme="forest"]{--swatch:#39836d}.theme-dot[data-theme="slate"]{--swatch:#465264}
+.smart-tools{padding:3px 0}.smart-chip{background:#fff;border-color:var(--line);color:#756d80}
+.toolbar{grid-template-columns:1.5fr .8fr .9fr .8fr .8fr}
+.entry{background:linear-gradient(145deg,#fff,#fdfcff);border-radius:18px;border-color:var(--line);transition:transform .16s,box-shadow .16s}
+.entry:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(50,35,70,.08)}
+.entry h3{color:#30273e}.empty{color:var(--muted);background:#fbf9fd;border-color:var(--accent-line)}
+.reminder-panel{background:linear-gradient(120deg,#fff8e9,#fffdf8)}
+@media(max-width:640px){.theme-bar{padding:11px 12px}.theme-options{gap:5px}.theme-dot{width:29px;height:29px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input:first-child{grid-column:1/-1}}
+body[data-theme="rose"]{--accent:#d46f91;--accent-dark:#a9476b;--accent-soft:#fff0f5;--accent-line:#f3c8d8;--accent-glow:rgba(212,111,145,.18);--bg:#fff7fa}
+body[data-theme="rose"] header{background:linear-gradient(125deg,#a9476b,#d46f91,#e9a3b8)}
+body[data-theme="amber"]{--accent:#d18a32;--accent-dark:#a76617;--accent-soft:#fff4e4;--accent-line:#f1d5ad;--accent-glow:rgba(209,138,50,.18);--bg:#fffaf2}
+body[data-theme="amber"] header{background:linear-gradient(125deg,#a76617,#d18a32,#e9b66d)}
+body[data-theme="forest"]{--accent:#39836d;--accent-dark:#24634f;--accent-soft:#e9f5f0;--accent-line:#c2e0d3;--accent-glow:rgba(57,131,109,.18);--bg:#f3faf6}
+body[data-theme="forest"] header{background:linear-gradient(125deg,#24634f,#39836d,#72aa94)}
+body[data-theme="slate"]{--accent:#465264;--accent-dark:#293444;--accent-soft:#edf0f4;--accent-line:#cfd6df;--accent-glow:rgba(70,82,100,.18);--bg:#f4f6f8}
+body[data-theme="slate"] header{background:linear-gradient(125deg,#293444,#465264,#788496)}
+
+
+/* Warm premium daily journal refresh */
+:root{--accent:#c06d86;--accent-dark:#91485f;--accent-soft:#fff0f4;--accent-line:#f0cbd6;--accent-glow:rgba(192,109,134,.18);--bg:#fbf6f6;--card:#fffdfa;--ink:#332a32;--muted:#8e7f89;--line:#efe5e9;--shadow:0 16px 38px rgba(89,54,69,.075)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% 3%,#fbe5ec 0,transparent 29%),radial-gradient(ellipse at 0% 22%,#f2e9f7 0,transparent 28%),#fbf8fa;color:var(--ink)}
+header{position:relative;overflow:hidden;padding:29px 20px 34px;border-radius:0 0 32px 32px;background:linear-gradient(125deg,#774b67 0%,#b36a84 54%,#d99aaa 100%);box-shadow:0 16px 38px rgba(125,73,98,.22)}
+header:before,header:after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.08)}
+header:before{width:230px;height:230px;right:-65px;top:-105px}
+header:after{width:130px;height:130px;right:95px;bottom:-100px}
+.top{position:relative;z-index:1}.brand{font-size:10px;letter-spacing:2px;font-weight:850;opacity:.88}
+.headrow{margin-top:14px;align-items:center}h1{font-size:31px;letter-spacing:-1px;font-weight:800}.today{font-size:13px;opacity:.95;margin-top:8px}
+.hero-subtitle{font-size:13px;color:rgba(255,255,255,.88);margin-top:8px}
+.hero-icon{width:62px;height:62px;border-radius:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);font-size:31px}
+.wrap{max-width:1000px;margin:22px auto;padding:0 17px 50px}
+.stats{gap:12px}.stat{background:rgba(255,253,250,.95);border:1px solid #f0e4e9;border-radius:19px;padding:17px 17px;box-shadow:0 8px 22px rgba(87,57,72,.045)}
+.stat:after{background:#f9e9ef}.stat strong{font-size:28px;color:#493441}.stat small{font-size:11px;letter-spacing:.15px}
+.daily-note{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:17px 0 13px;border:1px solid #f0dce4;border-radius:17px;background:linear-gradient(110deg,#fff8fa,#fffdfb);box-shadow:0 6px 18px rgba(87,57,72,.04)}
+.daily-note-mark{width:36px;height:36px;border-radius:12px;background:#f9e6ed;color:#a65070;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.daily-note strong{display:block;font-size:13px;color:#654253}.daily-note span{display:block;font-size:11px;color:#9a8791;margin-top:3px}
+.theme-bar{border-radius:17px;background:rgba(255,253,250,.88);border-color:#f0e4e9}
+.tabs{margin:13px 0 15px;background:#f3e9ed;border:1px solid #eee0e6;border-radius:17px;padding:6px;gap:7px}
+.tab{font-size:13px;color:#8b7580;border-radius:12px;min-height:46px}
+.tab.active{background:#fffdfa;color:#91485f;border-color:#f0dce4;box-shadow:0 4px 12px rgba(93,53,72,.08)}
+.tab.quick-tab,.tab.quick-tab.active{background:linear-gradient(120deg,#91485f,#c06d86);color:white;box-shadow:0 6px 15px rgba(192,109,134,.2)}
+.panel{background:rgba(255,253,250,.97);border:1px solid #efe5e9;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(89,54,69,.05)}
+.section-heading{margin-bottom:18px}.eyebrow{color:#b17a8e;letter-spacing:1.7px}.panel h2{font-size:20px;color:#453440}.section-help{font-size:12px;color:#a08c96;margin:6px 0 0}
+.section-icon{width:46px;height:46px;border-radius:15px;background:#f9eaf0;color:#a65070}
+label{color:#574652}input,textarea,select{border:1.5px solid #eadfe5;background:#fffefd;border-radius:13px;color:#42343e}
+input:focus,textarea:focus,select:focus{border-color:#c06d86;box-shadow:0 0 0 4px #faeaf0}
+.readonly{background:#f8f1f4;color:#8b7580}
+.primary{background:linear-gradient(120deg,#91485f,#c06d86);box-shadow:0 6px 16px rgba(192,109,134,.2)}
+.secondary,.tab.active,.smart-chip.active{background:#faeaf0;color:#91485f;border-color:#f0cbd6}
+#quickView{border-color:#e9c5d2;background:linear-gradient(150deg,#fff9fb,#fffdfa 65%);box-shadow:0 12px 32px rgba(192,109,134,.1)}
+#quickText{border-color:#dfb7c5;background:#fffefd}
+.entry{border-radius:18px;border-color:#efe5e9;background:#fffdfa}
+.entry h3{color:#493441}.meta{color:#998994}
+.pill{background:#f9eaf0;color:#91485f}.pill.done{background:#e9f5ed;color:#39805a}
+.reminder-panel{background:linear-gradient(120deg,#fff8e9,#fffdfa);border-color:#f1dfb7}
+.empty{background:#fff9fb;border-color:#e9c5d2}
+#backupView .notice{background:#fff8ed;border-color:#f2e1bf;color:#8a7045}
+footer{color:#b2a2aa}
+@media(max-width:640px){
+ header{padding:25px 17px 29px;border-radius:0 0 27px 27px}
+ h1{font-size:27px}.wrap{padding:0 12px 36px;margin:15px auto}
+ .stats{gap:8px}.stat{padding:13px 10px;border-radius:16px}.stat strong{font-size:24px}
+ .daily-note{padding:12px;border-radius:15px}.daily-note strong{font-size:12px}.daily-note span{font-size:10px;line-height:1.45}
+ .theme-bar{margin:12px 0 10px;padding:10px 12px}
+ .tabs{grid-template-columns:1fr 1fr;margin:11px 0 13px}
+ .tab{font-size:12px;min-height:44px}
+ .panel{padding:16px;border-radius:19px}.panel h2{font-size:18px}
+ .grid{gap:13px}.field.full{grid-column:auto}
+ .actions .primary{flex:1}
+ .entry{padding:14px}
+}
+
+
+/* Extended workspace */
+.theme-dot[data-theme="ocean"]{--swatch:#278ca8}.theme-dot[data-theme="lavender"]{--swatch:#9273c6}.theme-dot[data-theme="mint"]{--swatch:#58a991}
+body[data-theme="ocean"]{--accent:#278ca8;--accent-dark:#176477;--accent-soft:#e8f6f8;--accent-line:#bfe2e8;--accent-glow:rgba(39,140,168,.18);--bg:#f2fafb}
+body[data-theme="ocean"] header{background:linear-gradient(125deg,#176477,#278ca8,#75bdc9)}
+body[data-theme="lavender"]{--accent:#9273c6;--accent-dark:#67479d;--accent-soft:#f3effb;--accent-line:#d9ccef;--accent-glow:rgba(146,115,198,.18);--bg:#faf8fd}
+body[data-theme="lavender"] header{background:linear-gradient(125deg,#67479d,#9273c6,#c0a9e1)}
+body[data-theme="mint"]{--accent:#58a991;--accent-dark:#347d69;--accent-soft:#eaf7f2;--accent-line:#c6e7da;--accent-glow:rgba(88,169,145,.18);--bg:#f5fbf8}
+body[data-theme="mint"] header{background:linear-gradient(125deg,#347d69,#58a991,#9bcfbd)}
+.theme-dot{transition:.18s}.theme-dot:hover{transform:translateY(-2px) scale(1.08)}
+.ask-box{padding:15px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:16px;margin:12px 0 16px}
+.ask-box label{display:block;margin-bottom:8px}.ask-row{display:flex;gap:8px}.ask-row input{background:white;flex:1;min-width:0}.ask-box small{display:block;color:var(--muted);margin-top:8px;line-height:1.5}
+.attachment-hint{font-size:11px;color:var(--muted)}.attachment-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.attachment-preview img,.entry-attachments img{width:76px;height:76px;object-fit:cover;border-radius:11px;border:1px solid var(--line)}
+.entry-attachments{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick-preview{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--accent-line);background:var(--accent-soft);line-height:1.65}
+.quick-preview strong{color:var(--accent-dark)}.quick-preview .preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.preview-item{padding:8px 10px;background:rgba(255,255,255,.75);border-radius:10px;font-size:12px}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.analytics-card{padding:14px;border-radius:15px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.analytics-card small{display:block;color:var(--muted);font-size:11px;font-weight:700}.analytics-card strong{display:block;font-size:25px;margin-top:5px;color:var(--accent-dark)}
+.chartbox{padding:14px;border:1px solid var(--line);border-radius:15px;margin-top:12px}.chart-row{display:grid;grid-template-columns:95px 1fr 34px;gap:9px;align-items:center;margin:9px 0;font-size:12px}.chart-track{height:10px;border-radius:20px;background:#edf0f4;overflow:hidden}.chart-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,white))}
+.contact-cloud{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.contact-chip{border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-dark);padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.due-label{display:inline-block;margin-top:9px;padding:6px 9px;border-radius:9px;background:#fff5e7;color:#9a6419;font-size:12px;font-weight:800}
+.due-label.overdue{background:#fff0f1;color:#c13c54}.overdue-entry{border-color:#efb9c1;background:#fffafb}
+.reminder-panel{padding:12px 14px;border-radius:14px;background:#fff8e9;border:1px solid #f1dfb8;margin-bottom:13px}
+.reminder-item{font-size:13px;padding:5px 0;color:#765a27}.reminder-item.overdue{color:#bb3e53}
+@media(max-width:640px){.analytics-grid{grid-template-columns:1fr 1fr}.quick-preview .preview-grid{grid-template-columns:1fr}.ask-row{flex-direction:column}.ask-row button{width:100%}.chart-row{grid-template-columns:75px 1fr 25px}}
+
+
+.backup-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.backup-stat{padding:14px;border-radius:15px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.backup-stat small{display:block;color:var(--muted);font-size:11px}.backup-stat strong{display:block;font-size:21px;color:var(--accent-dark);margin-top:5px}
+.backup-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.import-preview{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:16px;padding:15px;margin:14px 0}
+.import-preview h3{margin:0 0 8px}.import-preview p{font-size:13px;line-height:1.55}.import-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.import-warning{color:#a04a37;font-weight:700}.backup-summary .backup-stat:last-child strong{font-size:15px;line-height:1.4}
+@media(max-width:640px){.backup-summary{grid-template-columns:1fr 1fr}.backup-actions>*{width:100%;justify-content:center}}
+
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand">YOUR DAILY SPACE · SỔ TAY MỖI NGÀY</div>
+ <div class="headrow"><div><h1>Nhật ký mỗi ngày</h1><div class="today" id="todayText"></div><div class="hero-subtitle" id="greeting">Ghi lại điều quan trọng, để lòng nhẹ nhàng hơn.</div></div><div class="hero-icon">✿</div></div>
+</div></header>
+<main class="wrap">
+ <section class="stats">
+  <div class="stat"><small>Tổng ghi chú</small><strong id="totalCount">0</strong></div>
+  <div class="stat"><small>Trong tháng này</small><strong id="monthCount">0</strong></div>
+  <div class="stat"><small>Hoàn thành</small><strong id="doneCount">0</strong></div>
+  <div class="stat"><small>Đến hạn / quá hạn</small><strong id="dueCount">0</strong></div>
+ </section>
+ <section class="theme-bar">
+ <div><strong>Giao diện</strong><small>Chọn màu bạn thích</small></div>
+ <div class="theme-options">
+  <button class="theme-dot active" data-theme="plum" title="Tím mận" aria-label="Tím mận"><i></i></button>
+  <button class="theme-dot" data-theme="rose" title="Hồng phấn" aria-label="Hồng phấn"><i></i></button>
+  <button class="theme-dot" data-theme="amber" title="Cam ấm" aria-label="Cam ấm"><i></i></button>
+  <button class="theme-dot" data-theme="forest" title="Xanh lá" aria-label="Xanh lá"><i></i></button>
+  <button class="theme-dot" data-theme="slate" title="Đen than" aria-label="Đen than"><i></i></button>
+  <button class="theme-dot" data-theme="ocean" title="Xanh đại dương" aria-label="Xanh đại dương"><i></i></button>
+  <button class="theme-dot" data-theme="lavender" title="Tím lavender" aria-label="Tím lavender"><i></i></button>
+  <button class="theme-dot" data-theme="mint" title="Xanh bạc hà" aria-label="Xanh bạc hà"><i></i></button>
+ </div>
+</section>
+<section class="daily-note">
+ <div class="daily-note-mark">✦</div>
+ <div><strong>Mỗi ngày một chút, mọi việc đều trong tầm tay.</strong><span>Ghi nhanh hôm nay · Tìm lại bất cứ lúc nào · Không bỏ quên lịch hẹn</span></div>
+</section>
+<nav class="tabs">
+  <button class="tab quick-tab" id="tabQuick" type="button">✦ Dán nhanh</button>
+  <button class="tab active" id="tabAdd" type="button">＋ Ghi công việc</button>
+  <button class="tab" id="tabHistory" type="button">▤ Nhật ký</button>
+  <button class="tab" id="tabAnalytics" type="button">◷ Thống kê</button>
+  <button class="tab" id="tabBackup" type="button">⚙ Dữ liệu</button>
+ </nav>
+ <section id="addView" class="panel">
+  <div class="section-heading"><div><span class="eyebrow">GHI CHÉP MỚI</span><h2 id="formTitle">Thêm một ghi chú mới</h2><p class="section-help">Không cần viết hoàn hảo. Chỉ cần ghi lại điều bạn muốn nhớ.</p></div><span class="section-icon">📝</span></div>
+  <div id="quickPreview" class="quick-preview hidden"></div>
+  <form id="workForm">
+   <input type="hidden" id="editId">
+   <input type="hidden" id="recordDate">
+   <input type="hidden" id="recordTime">
+   <div class="grid">
+    <div class="field"><label>Ngày công tác (tự động)</label><input id="workDate" class="readonly" readonly></div>
+    <div class="field"><label>Giờ ghi nhận (tự động)</label><input id="workTime" class="readonly" readonly></div>
+    <div class="field full"><label for="title">Tiêu đề / công việc chính *</label><input id="title" required maxlength="120" placeholder="Ví dụ: Gặp hiệu trưởng trường THCS Bình Thắng"></div>
+    <div class="field"><label for="place">Địa điểm / đơn vị</label><input id="place" maxlength="120" placeholder="Tên trường, cửa hàng, công ty..."></div>
+    <div class="field"><label for="person">Người liên hệ</label><input id="person" maxlength="100" placeholder="Tên khách hàng / đối tác"></div>
+    <div class="field"><label for="category">Loại công việc</label><select id="category"><option>Gặp khách hàng</option><option>Chào bán / đi thị trường</option><option>Chăm sóc khách hàng</option><option>Giao dịch / hợp đồng</option><option>Họp / đào tạo</option><option>Khác</option></select></div>
+    <div class="field"><label for="status">Tình trạng</label><select id="status"><option>Đã hoàn thành</option><option>Đang xử lý</option><option>Chờ phản hồi</option><option>Hẹn ngày khác</option></select></div>
+    <div class="field full"><label for="content">Nội dung công việc *</label><textarea id="content" required placeholder="Hôm nay đã làm gì? Đã trao đổi những nội dung nào?"></textarea></div>
+    <div class="field full"><label for="result">Kết quả / ghi chú thêm</label><textarea id="result" placeholder="Kết quả, vấn đề phát sinh, điều cần lưu ý..."></textarea></div>
+    <div class="field full"><label for="followup">Việc cần làm tiếp / lịch hẹn</label><input id="followup" maxlength="250" placeholder="Ví dụ: Quay lại để mở đơn / mang CCCD"></div><div class="field"><label for="followDate">Ngày cần nhắc lại</label><input id="followDate" type="date"></div>
+    <div class="field full"><label for="attachments">Ảnh / tài liệu liên quan (chọn tối đa 8 ảnh)</label><input id="attachments" type="file" accept="image/*" multiple><div class="attachment-hint" id="attachmentHint">Ảnh sẽ được thu nhỏ trước khi lưu để tiết kiệm dung lượng.</div><div id="attachmentPreview" class="attachment-preview"></div></div>
+   </div>
+   <div class="actions"><button class="btn primary" type="submit" id="saveBtn">Lưu công việc</button><button class="btn ghost hidden" type="button" id="cancelEdit">Hủy chỉnh sửa</button><span class="savehint" id="saveHint"></span></div>
+  </form>
+  <div class="notice">Ngày và giờ được lấy tự động theo thiết bị khi tạo ghi chú. Dữ liệu lưu trong bộ nhớ riêng của trình duyệt trên thiết bị này.</div>
+ </section>
+ <section id="quickView" class="panel hidden">
+  <div class="section-heading"><div><span class="eyebrow">NHANH NHẤT</span><h2>Dán nội dung – để web lo phần còn lại</h2></div><span class="section-icon quick-icon">⚡</span></div>
+  <p style="color:#53657a;margin-top:-5px">Bạn ghi một câu ngắn, vài dòng hay cả đoạn báo cáo dài đều được. Dán nguyên văn; hệ thống sẽ tìm thông tin có thể nhận diện, còn nội dung gốc luôn được giữ nguyên để bạn kiểm tra.</p>
+  <div class="field"><label for="quickText">Nội dung cần dán</label><textarea id="quickText" style="min-height:190px" placeholder="Ví dụ:
+Báo cáo công tác ngày 16/12/2026
+Buổi chiều: Check out
+Đi deal cho thầy hiệu trưởng ở trường THCS Bình Thắng
+Đi bán lẻ 1 cửa hàng Điện máy Chợ Lớn
+(Khách hẹn hôm sau mở vì quên đem CCCD)"></textarea></div>
+  <div class="actions"><button class="btn primary" id="parseQuick" type="button">⚡ Phân tích nội dung</button><button class="btn ghost" id="clearQuick" type="button">Xóa nội dung</button></div>
+  <div class="notice">Không cần viết theo biểu mẫu. Hệ thống chỉ tự điền những gì chắc chắn nhận diện được; nội dung bạn dán sẽ được giữ nguyên trong ghi chú. Luôn xem lại trước khi lưu.</div>
+  <div id="quickMessage" class="notice" aria-live="polite"></div>
+ </section>
+ <section id="historyView" class="panel hidden">
+  <div class="section-heading"><div><span class="eyebrow">TRA CỨU</span><h2>Những điều đã ghi lại</h2></div><span class="section-icon">🗓️</span></div>
+  <div id="reminderPanel" class="reminder-panel"></div>
+  <div class="ask-box"><label for="askHistory">Hỏi nhật ký bằng ngôn ngữ tự nhiên</label><div class="ask-row"><input id="askHistory" placeholder="Ví dụ: tuần trước gặp ai? việc nào quá hạn? ở Biên Hòa..."><button class="btn secondary" id="askBtn" type="button">Tìm giúp</button></div><small id="askAnswer">Bạn có thể hỏi theo thời gian, người liên hệ, địa điểm hoặc tình trạng công việc.</small></div>
+  <div class="smart-tools"><button type="button" class="smart-chip active" data-smart="all">Tất cả</button><button type="button" class="smart-chip" data-smart="today">Hôm nay</button><button type="button" class="smart-chip" data-smart="pending">Chưa hoàn thành</button><button type="button" class="smart-chip" data-smart="follow">Có lịch hẹn</button><button type="button" class="smart-chip" data-smart="week">7 ngày</button><button type="button" class="smart-chip" data-smart="month">Tháng này</button><button type="button" class="btn secondary copy-report" id="copyToday">⧉ Copy báo cáo hôm nay</button></div>
+  <div class="toolbar">
+   <input id="search" placeholder="⌕ Tìm nội dung, địa điểm, người liên hệ...">
+   <input type="month" id="monthFilter" aria-label="Lọc theo tháng"><input type="date" id="fromDate" aria-label="Từ ngày"><input type="date" id="toDate" aria-label="Đến ngày">
+   <select id="statusFilter"><option value="">Tất cả tình trạng</option><option>Đã hoàn thành</option><option>Đang xử lý</option><option>Chờ phản hồi</option><option>Hẹn ngày khác</option></select>
+  </div>
+  <div id="entries"></div>
+ </section>
+ <section id="analyticsView" class="panel hidden">
+  <div class="section-heading"><div><span class="eyebrow">NHÌN LẠI HÀNH TRÌNH</span><h2>Tổng quan công việc</h2><p class="section-help">Thống kê được tính từ những ghi chú đã lưu trên thiết bị.</p></div><span class="section-icon">📊</span></div>
+  <div id="analyticsContent"></div>
+ </section>
+ <section id="backupView" class="panel hidden">
+  <div class="section-heading"><div><span class="eyebrow">AN TOÀN DỮ LIỆU</span><h2>Sao lưu & chuyển thiết bị</h2><p class="section-help">Xuất dữ liệu ở điện thoại rồi nhập file đó trên máy tính, hoặc làm ngược lại.</p></div><span class="section-icon">🔐</span></div>
+  <div id="backupSummary" class="backup-summary"></div>
+  <div class="backup-actions">
+   <button class="btn primary" id="exportBtn" type="button">↓ Tải bản sao lưu JSON</button>
+   <label class="btn secondary filelabel">↑ Chọn file để khôi phục<input type="file" id="importFile" accept=".json,application/json"></label>
+   <button class="btn ghost" id="csvBtn" type="button">Xuất bảng CSV</button>
+  </div>
+  <div id="importPreview" class="import-preview hidden"></div>
+  <div class="notice"><b>Cách chuyển dữ liệu:</b> Trên điện thoại, tải file JSON và gửi file qua Zalo, email hoặc Drive. Trên máy tính, mở ứng dụng, chọn file JSON đó và nhập dữ liệu. Ảnh đính kèm cũng nằm trong file sao lưu.</div>
+  <div class="notice">Dữ liệu tự lưu trong trình duyệt và thiết bị hiện tại, không tự đồng bộ qua Internet. Nếu xóa dữ liệu trình duyệt hoặc mất thiết bị trước khi sao lưu, dữ liệu có thể mất. Hãy giữ file JSON ở nơi an toàn.</div>
+ </section>
+ <footer>Nhật ký công tác • Hoạt động ngoại tuyến sau khi tải trang về thiết bị</footer>
+</main>
+<script>
+const DB_NAME='NhatKyCongTacDB', STORE='entries', DRAFT_KEY='NhatKyCongTacDraft'; let db, allEntries=[], smartFilter='all', editingAttachments=[];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const localParts=d=>({date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,time:`${pad(d.getHours())}:${pad(d.getMinutes())}`});
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const s=req.result.createObjectStore(STORE,{keyPath:'id'});s.createIndex('createdAt','createdAt')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function getAll(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function put(item){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(item);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function del(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function fmtDate(s){if(!s)return '';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function updateClock(){const now=new Date(),p=localParts(now);$('todayText').textContent=now.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});$('workDate').value=fmtDate(p.date);$('workTime').value=p.time;const h=now.getHours();$('greeting').textContent=h<11?'Chúc bạn một buổi sáng nhẹ nhàng. Ghi lại điều quan trọng nhé.':h<18?'Chúc bạn một ngày thật thuận lợi. Mọi điều cần nhớ đều ở đây.':'Một ngày đã qua. Cùng lưu lại những điều đáng nhớ nhé.'}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(which){['add','quick','history','analytics','backup'].forEach(k=>{$(k+'View').classList.toggle('hidden',k!==which);$('tab'+k[0].toUpperCase()+k.slice(1)).classList.toggle('active',k===which)});if(which==='history')render();if(which==='analytics')renderAnalytics();if(which==='backup')updateBackupSummary()}
+function clearForm(){ $('workForm').reset();editingAttachments=[];renderAttachmentPreview([]);$('attachmentHint').textContent='Ảnh sẽ được thu nhỏ trước khi lưu để tiết kiệm dung lượng.';$('editId').value='';$('recordDate').value='';$('recordTime').value='';$('formTitle').textContent='Thêm một ghi chú mới';$('saveBtn').textContent='Lưu công việc';$('cancelEdit').classList.add('hidden');localStorage.removeItem(DRAFT_KEY);updateClock(); }
+function saveDraft(){if($('editId').value)return;const draft={title:$('title').value,place:$('place').value,person:$('person').value,category:$('category').value,status:$('status').value,content:$('content').value,result:$('result').value,followup:$('followup').value,followDate:$('followDate').value};localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));}
+function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(!d)return;for(const k of ['title','place','person','category','status','content','result','followup','followDate'])if(d[k]!==undefined)$(k).value=d[k];$('saveHint').textContent='Đã khôi phục bản nháp chưa lưu';}catch(e){localStorage.removeItem(DRAFT_KEY)}}
+function applyTheme(name){const allowed=['plum','rose','amber','forest','slate','ocean','lavender','mint'];const theme=allowed.includes(name)?name:'plum';document.body.dataset.theme=theme;localStorage.setItem('NhatKyTheme',theme);document.querySelectorAll('.theme-dot').forEach(b=>b.classList.toggle('active',b.dataset.theme===theme));}
+document.querySelectorAll('.theme-dot').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.theme)));
+applyTheme(localStorage.getItem('NhatKyTheme')||'rose');
+$('tabAdd').onclick=()=>showTab('add');$('tabQuick').onclick=()=>showTab('quick');$('tabHistory').onclick=()=>showTab('history');$('tabBackup').onclick=()=>showTab('backup');$('tabAnalytics').onclick=()=>showTab('analytics');$('cancelEdit').onclick=clearForm;
+$('workForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('editId').value||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random());const old=allEntries.find(x=>x.id===id);const p=old?{date:old.date,time:old.time}:{date:$('recordDate').value||localParts(new Date()).date,time:$('recordTime').value||localParts(new Date()).time};const newFiles=await readSelectedImages();const item={id,date:p.date,time:p.time,title:$('title').value.trim(),place:$('place').value.trim(),person:$('person').value.trim(),category:$('category').value,status:$('status').value,content:$('content').value.trim(),result:$('result').value.trim(),followup:$('followup').value.trim(),followDate:$('followDate').value,attachments:[...(old?.attachments||editingAttachments||[]),...newFiles],createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};if(!item.title||!item.content)return;try{await put(item);$('saveHint').textContent='✓ Đã lưu tự động';clearForm();await refresh();setTimeout(()=>$('saveHint').textContent='',2500)}catch(err){alert('Không lưu được dữ liệu. Hãy kiểm tra dung lượng trình duyệt.')}});
+async function refresh(){allEntries=await getAll();allEntries.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));$('totalCount').textContent=allEntries.length;const now=new Date(),m=`${now.getFullYear()}-${pad(now.getMonth()+1)}`,today=localParts(now).date;$('monthCount').textContent=allEntries.filter(x=>x.date?.startsWith(m)).length;$('doneCount').textContent=allEntries.filter(x=>x.status==='Đã hoàn thành').length;const due=allEntries.filter(x=>x.followDate&&x.followDate<=today&&x.status!=='Đã hoàn thành');$('dueCount').textContent=due.length;render();updateBackupSummary()}
+function normSearch(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase()}
+function render(){const q=normSearch($('search').value),month=$('monthFilter').value,status=$('statusFilter').value,from=$('fromDate').value,to=$('toDate').value,today=localParts(new Date()).date;
+ const dueItems=allEntries.filter(x=>x.followDate&&x.followDate<=today&&x.status!=='Đã hoàn thành');
+ $('reminderPanel').classList.toggle('show',dueItems.length>0);
+ $('reminderPanel').innerHTML=dueItems.length?'<div class="reminder-title">🔔 Việc cần theo dõi</div>'+dueItems.slice(0,5).map(x=>`<div class="reminder-item ${x.followDate<today?'overdue':''}"><strong>${x.followDate<today?'Quá hạn':'Đến hạn hôm nay'}:</strong> ${escapeHTML(x.title)} — ${escapeHTML(x.followup||'Cần kiểm tra lại')}</div>`).join(''):'';
+ const weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);const weekKey=localParts(weekStart).date;
+ const filtered=allEntries.filter(x=>(!month||x.date?.startsWith(month))&&(!from||x.date>=from)&&(!to||x.date<=to)&&(!status||x.status===status)&&(!q||normSearch([x.title,x.place,x.person,x.category,x.content,x.result,x.followup].join(' ')).includes(q))&&(smartFilter==='all'||(smartFilter==='today'&&x.date===today)||(smartFilter==='pending'&&x.status!=='Đã hoàn thành')||(smartFilter==='follow'&&!!x.followDate)||(smartFilter==='week'&&x.date>=weekKey&&x.date<=today)||(smartFilter==='month'&&x.date?.startsWith(today.slice(0,7)))));const root=$('entries');if(!filtered.length){root.innerHTML='<div class="empty">Chưa tìm thấy ghi chú nào.<br>Hãy thêm công việc mới hoặc đổi điều kiện tìm kiếm.</div>';return}root.innerHTML=filtered.map(x=>`<article class="entry ${x.followDate&&x.followDate<today&&x.status!=='Đã hoàn thành'?'overdue-entry':''}"><div class="entrytop"><div><h3>${escapeHTML(x.title)}</h3><div class="meta">🗓 ${fmtDate(x.date)} &nbsp; • &nbsp; ${escapeHTML(x.time)} ${x.place?' • 📍 '+escapeHTML(x.place):''}</div></div></div><span class="pill">${escapeHTML(x.category||'Khác')}</span><span class="pill ${x.status==='Đã hoàn thành'?'done':''}">${escapeHTML(x.status||'')}</span>${x.person?`<div class="meta" style="margin-top:8px">Người liên hệ: ${escapeHTML(x.person)}</div>`:''}<div class="bodytext">${escapeHTML(x.content)}</div>${x.result?`<div class="bodytext"><b>Kết quả:</b> ${escapeHTML(x.result)}</div>`:''}${x.followup?`<div class="bodytext"><b>Việc tiếp theo:</b> ${escapeHTML(x.followup)}</div>`:''}${x.followDate&&x.status!=='Đã hoàn thành'?`<div class="due-label ${x.followDate<today?'overdue':''}">🔔 ${x.followDate<today?'Quá hạn':'Nhắc lại'}: ${fmtDate(x.followDate)}</div>`:''}${x.attachments?.length?`<div class="entry-attachments">${x.attachments.map(a=>`<img src="${a}" alt="Ảnh đính kèm" loading="lazy">`).join('')}</div>`:''}<div class="entryactions"><button class="btn secondary" onclick="editEntry('${x.id}')">Sửa</button><button class="btn danger" onclick="deleteEntry('${x.id}')">Xóa</button></div></article>`).join('')}
+window.editEntry=async id=>{const x=allEntries.find(e=>e.id===id);if(!x)return;editingAttachments=x.attachments||[];renderAttachmentPreview(editingAttachments);showTab('add');$('editId').value=x.id;$('recordDate').value=x.date;$('recordTime').value=x.time;$('title').value=x.title;$('place').value=x.place;$('person').value=x.person;$('category').value=x.category;$('status').value=x.status;$('content').value=x.content;$('result').value=x.result;$('followup').value=x.followup;$('followDate').value=x.followDate||'';$('workDate').value=fmtDate(x.date);$('workTime').value=x.time;$('formTitle').textContent='Chỉnh sửa ghi chú';$('saveBtn').textContent='Cập nhật';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteEntry=async id=>{if(!confirm('Bạn có chắc muốn xóa ghi chú này?'))return;await del(id);await refresh()};
+function parseQuickReport(raw){
+ const original=String(raw||'').replace(/\r/g,'').trim();
+ if(!original)return null;
+ const lines=original.split('\n').map(x=>x.trim()).filter(Boolean);
+ const flat=original.replace(/\s+/g,' ').trim();
+ let date='',time='';
+ // Accept common Vietnamese date styles, numeric dates, and ISO dates.
+ let dm=original.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\b/);
+ const iso=original.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+ const vnWords=original.match(/\bngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})\b/i);
+ if(iso)date=iso[0];
+ else if(dm)date=`${dm[3]}-${pad(dm[2])}-${pad(dm[1])}`;
+ else if(vnWords)date=`${vnWords[3]}-${pad(vnWords[2])}-${pad(vnWords[1])}`;
+ const tm=original.match(/\b(?:lúc\s*)?([01]?\d|2[0-3])[:h]([0-5]\d)\b/i);
+ if(tm)time=`${pad(tm[1])}:${tm[2]}`;
+ // Choose a useful title from the first meaningful phrase, not a fixed template.
+ const ignored=/^(?:ngày\s*)?\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}$|^(?:buổi\s+(?:sáng|trưa|chiều|tối)|nội dung|chi tiết|ghi chú|kết quả|địa điểm|thời gian)\s*:/i;
+ let candidate=lines.find(line=>!ignored.test(line) && !/^\d{4}-\d{2}-\d{2}$/.test(line));
+ if(!candidate)candidate=lines[0]||flat;
+ let title=candidate
+   .replace(/\bngày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}\b/ig,'')
+   .replace(/\bngày\s+\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}\b/ig,'')
+   .replace(/\s+/g,' ').trim();
+ title=title.replace(/^[\-•*#\s]+/,'').replace(/[:;,.\-]+$/,'').trim();
+ if(!title)title=flat;
+ // Keep a compact title while retaining every original word in the main note.
+ if(title.length>90)title=title.slice(0,87).trimEnd()+'…';
+ let category='Khác';
+ if(/gặp|làm việc với|trao đổi|hẹn gặp|hiệu trưởng|khách hàng|đối tác/i.test(flat))category='Gặp khách hàng';
+ else if(/chào bán|đi thị trường|bán lẻ|giới thiệu sản phẩm|đi deal|tiếp thị/i.test(flat))category='Chào bán / đi thị trường';
+ else if(/chăm sóc|hỏi thăm|hỗ trợ khách/i.test(flat))category='Chăm sóc khách hàng';
+ else if(/hợp đồng|giao dịch|ký kết|thanh toán/i.test(flat))category='Giao dịch / hợp đồng';
+ else if(/họp|đào tạo|tập huấn/i.test(flat))category='Họp / đào tạo';
+ // Only populate extra fields when the source clearly labels them.
+ const labeled=(labels)=>{const re=new RegExp('(?:^|\\n)\\s*(?:'+labels+')\\s*[:：-]\\s*(.+)','im');const m=original.match(re);return m?m[1].trim():''};
+ const place=labeled('địa điểm|nơi làm việc|location');
+ const person=labeled('người liên hệ|khách hàng|người gặp|liên hệ');
+ const result=labeled('kết quả|kết luận|đã xử lý');
+ const followup=labeled('việc tiếp theo|cần làm tiếp|lịch hẹn|hẹn lại|theo dõi');
+ let followDate='';
+ const followDateMatch=original.match(/(?:hẹn|quay lại|trở lại|làm tiếp|theo dõi)[^\n]{0,45}?(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/i);
+ if(followDateMatch)followDate=`${followDateMatch[3]}-${pad(followDateMatch[2])}-${pad(followDateMatch[1])}`;
+ else if(/ngày mai|hôm sau|mai quay lại/i.test(original)){const base=date?new Date(date+'T12:00:00'):new Date();base.setDate(base.getDate()+1);followDate=localParts(base).date;}
+
+ let status='Đang xử lý';
+ if(/đã hoàn thành|hoàn tất|xong việc|đã xong/i.test(flat))status='Đã hoàn thành';
+ else if(/hẹn|chờ|chưa gặp|quên|mang lại|ngày mai|hôm sau|đợi phản hồi|sẽ quay lại/i.test(flat))status='Chờ phản hồi';
+ return {date,time,title,body:original,place,person,category,status,result,followup,followDate};
+}
+$('parseQuick').onclick=()=>{
+ const raw=$('quickText').value.trim();
+ if(!raw){$('quickMessage').textContent='Bạn hãy dán hoặc nhập nội dung trước nhé.';return}
+ const parsed=parseQuickReport(raw);if(!parsed)return;
+ clearForm();
+ const now=localParts(new Date());
+ $('recordDate').value=parsed.date||now.date;
+ $('recordTime').value=parsed.time||now.time;
+ $('workDate').value=fmtDate($('recordDate').value);
+ $('workTime').value=$('recordTime').value;
+ $('title').value=parsed.title;
+ $('content').value=parsed.body;
+ $('place').value=parsed.place;
+ $('person').value=parsed.person;
+ $('category').value=parsed.category;
+ $('status').value=parsed.status;
+ $('result').value=parsed.result;
+ $('followup').value=parsed.followup;$('followDate').value=parsed.followDate||'';
+ $('quickMessage').textContent='Đã đọc nội dung và điền những mục nhận diện được. Nội dung gốc vẫn được giữ nguyên — bạn kiểm tra nhanh rồi bấm Lưu công việc.';
+ saveDraft();showTab('add');window.scrollTo({top:0,behavior:'smooth'});
+};
+$('clearQuick').onclick=()=>{$('quickText').value='';$('quickMessage').textContent='Đã xóa nội dung dán.'};
+$('quickText').addEventListener('input',()=>{const el=$('quickText');el.style.height='auto';el.style.height=Math.max(220,el.scrollHeight)+'px';$('quickMessage').textContent='';});
+document.querySelectorAll('[data-smart]').forEach(btn=>btn.addEventListener('click',()=>{smartFilter=btn.dataset.smart;document.querySelectorAll('[data-smart]').forEach(b=>b.classList.toggle('active',b===btn));render()}));
+$('copyToday').onclick=async()=>{const today=localParts(new Date()).date;const todays=allEntries.filter(x=>x.date===today);if(!todays.length){alert('Hôm nay chưa có ghi chú nào để tổng hợp.');return}const report=`BÁO CÁO CÔNG VIỆC NGÀY ${fmtDate(today)}\n\n`+todays.map((x,i)=>`${i+1}. ${x.title}\n${x.place?'Địa điểm: '+x.place+'\n':''}Nội dung: ${x.content}${x.result?'\nKết quả: '+x.result:''}${x.followup?'\nViệc tiếp theo: '+x.followup:''}${x.status?'\nTình trạng: '+x.status:''}`).join('\n\n');try{await navigator.clipboard.writeText(report);$('copyToday').textContent='✓ Đã copy báo cáo';setTimeout(()=>$('copyToday').textContent='⧉ Copy báo cáo hôm nay',2200)}catch(e){prompt('Sao chép báo cáo bên dưới:',report)}};
+['search','monthFilter','statusFilter','fromDate','toDate'].forEach(id=>$(id).addEventListener('input',render));
+['title','place','person','category','status','content','result','followup','followDate'].forEach(id=>$(id).addEventListener('input',saveDraft));
+function updateBackupSummary(){
+ const root=$('backupSummary');if(!root)return;
+ let last='Chưa sao lưu';try{const v=localStorage.getItem('NhatKyLastBackup');if(v)last=new Date(v).toLocaleString('vi-VN')}catch(e){}
+ const photos=allEntries.reduce((n,x)=>n+(x.attachments?.length||0),0);
+ root.innerHTML=`<div class="backup-stat"><small>Tổng ghi chú trên thiết bị này</small><strong>${allEntries.length}</strong></div><div class="backup-stat"><small>Ảnh đính kèm</small><strong>${photos}</strong></div><div class="backup-stat"><small>Lần tải sao lưu gần nhất</small><strong>${escapeHTML(last)}</strong></div>`;
+}
+function backupPayload(){
+ return {app:'NhatKyCongTac',version:2,exportedAt:new Date().toISOString(),deviceNote:'Bản sao lưu nhật ký công tác',entryCount:allEntries.length,entries:allEntries};
+}
+$('exportBtn').onclick=()=>{
+ try{
+  const payload=backupPayload(),blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  download(blob,`nhat-ky-cong-tac-${localParts(new Date()).date}.json`);
+  localStorage.setItem('NhatKyLastBackup',new Date().toISOString());updateBackupSummary();
+  alert(`Đã tạo bản sao lưu gồm ${allEntries.length} ghi chú và ${allEntries.reduce((n,x)=>n+(x.attachments?.length||0),0)} ảnh đính kèm. Hãy gửi file này sang thiết bị còn lại.`);
+ }catch(err){alert('Chưa thể tạo bản sao lưu. Thiết bị có thể đang thiếu dung lượng.')}
+};
+$('csvBtn').onclick=()=>{
+ const cols=['date','time','title','place','person','category','status','content','result','followup','followDate'];
+ const csv=[cols.join(','),...allEntries.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');
+ download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`nhat-ky-cong-tac-${localParts(new Date()).date}.csv`);
+};
+function download(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+let pendingImport=null;
+function importSignature(x){return [x.date,x.time,x.title,x.person,x.place,x.content].map(v=>normSearch(v||'').trim()).join('|')}
+function validImportedEntry(x){return !!(x&&typeof x==='object'&&x.date&&x.title&&x.content&&typeof x.date==='string'&&typeof x.title==='string'&&typeof x.content==='string')}
+$('importFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text()),items=Array.isArray(parsed)?parsed:parsed.entries;
+  if(!Array.isArray(items))throw Error('Không tìm thấy danh sách entries');
+  const valid=items.filter(validImportedEntry),invalid=items.length-valid.length;
+  const existing=new Set(allEntries.map(importSignature));
+  const duplicates=valid.filter(x=>existing.has(importSignature(x))).length;
+  pendingImport=valid;
+  const box=$('importPreview');box.classList.remove('hidden');
+  box.innerHTML=`<h3>Đã đọc được file sao lưu</h3><p><b>Tên file:</b> ${escapeHTML(file.name)}</p><p><b>${valid.length}</b> ghi chú hợp lệ · <b>${duplicates}</b> ghi chú trùng với dữ liệu hiện tại · <b>${invalid}</b> mục không hợp lệ sẽ bỏ qua.</p><p>Chọn cách khôi phục. Nhập bổ sung sẽ bỏ qua các ghi chú trùng; thay thế sẽ xóa dữ liệu hiện tại trên thiết bị này rồi nạp nội dung trong file.</p><div class="import-buttons"><button class="btn primary" id="mergeImport" type="button">Nhập bổ sung, bỏ qua trùng</button><button class="btn danger" id="replaceImport" type="button">Thay thế toàn bộ dữ liệu</button><button class="btn ghost" id="cancelImport" type="button">Hủy</button></div><p class="import-warning">Lưu ý: thao tác thay thế không thể hoàn tác. Hãy xuất bản sao lưu dữ liệu hiện tại trước khi chọn.</p>`;
+  $('mergeImport').onclick=()=>runImport('merge');
+  $('replaceImport').onclick=()=>runImport('replace');
+  $('cancelImport').onclick=()=>{pendingImport=null;box.classList.add('hidden')};
+ }catch(err){alert('File không đúng định dạng hoặc bị hỏng. Hãy chọn file JSON được xuất từ ứng dụng Nhật ký công tác.')}
+ finally{e.target.value=''}
+};
+async function runImport(mode){
+ if(!pendingImport)return;
+ const items=pendingImport;
+ if(mode==='replace'&&!confirm(`Bạn sắp thay thế toàn bộ ${allEntries.length} ghi chú hiện tại bằng ${items.length} ghi chú trong file. Nên tải bản sao lưu hiện tại trước. Tiếp tục?`))return;
+ try{
+  if(mode==='replace'){
+   await new Promise((resolve,reject)=>{const r=tx('readwrite').clear();r.onsuccess=resolve;r.onerror=()=>reject(r.error)});
+  }
+  const current=mode==='merge'?new Set(allEntries.map(importSignature)):new Set();
+  let added=0,skipped=0;
+  for(const x of items){
+   const sig=importSignature(x);
+   if(current.has(sig)){skipped++;continue}
+   let id=x.id||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())+Math.random());
+   if(mode==='merge'&&allEntries.some(e=>e.id===id))id='import-'+id+'-'+Math.random().toString(36).slice(2,8);
+   await put({...x,id});
+   current.add(sig);added++;
+  }
+  pendingImport=null;$('importPreview').classList.add('hidden');
+  await refresh();updateBackupSummary();
+  alert(mode==='replace'?`Đã thay thế dữ liệu thành công: ${added} ghi chú được nhập.`:`Đã nhập bổ sung ${added} ghi chú; bỏ qua ${skipped} ghi chú trùng.`);
+ }catch(err){alert('Có lỗi khi khôi phục dữ liệu. Hãy kiểm tra dung lượng thiết bị và thử lại bằng file sao lưu.');await refresh()}
+}
+// Smart extensions: image compression, natural-language search, quick preview and analytics.
+function readSelectedImages(){
+ const files=Array.from($('attachments')?.files||[]);
+ return Promise.all(files.slice(0,8).map(file=>new Promise(resolve=>{
+  if(!file.type.startsWith('image/'))return resolve('');
+  const reader=new FileReader();reader.onload=()=>{
+   const img=new Image();img.onload=()=>{
+    const max=1100,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',.76));
+   };img.onerror=()=>resolve('');img.src=reader.result;
+  };reader.onerror=()=>resolve('');reader.readAsDataURL(file);
+ }))).then(a=>a.filter(Boolean));
+}
+function renderAttachmentPreview(items){
+ const root=$('attachmentPreview');if(!root)return;
+ root.innerHTML=(items||[]).map(src=>`<img src="${src}" alt="Ảnh đã chọn">`).join('');
+}
+$('attachments')?.addEventListener('change',async()=>{
+ const files=Array.from($('attachments').files||[]);
+ $('attachmentHint').textContent=files.length?`Đã chọn ${files.length} tệp. Tối đa 8 ảnh được lưu cùng ghi chú.`:'Ảnh sẽ được thu nhỏ trước khi lưu để tiết kiệm dung lượng.';
+ const previews=await Promise.all(files.slice(0,8).map(f=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve('');r.readAsDataURL(f)})));
+ renderAttachmentPreview([...(editingAttachments||[]),...previews.filter(Boolean)]);
+});
+function renderAnalytics(){
+ const root=$('analyticsContent');if(!root)return;
+ const now=new Date(),today=localParts(now).date,month=today.slice(0,7);
+ const monthItems=allEntries.filter(x=>(x.date||'').startsWith(month));
+ const done=allEntries.filter(x=>x.status==='Đã hoàn thành').length;
+ const pending=allEntries.filter(x=>x.status!=='Đã hoàn thành').length;
+ const overdue=allEntries.filter(x=>x.followDate&&x.followDate<today&&x.status!=='Đã hoàn thành').length;
+ const contacts={};allEntries.forEach(x=>{if(x.person){const k=x.person.trim();contacts[k]=(contacts[k]||0)+1}});
+ const top=Object.entries(contacts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const cats={};monthItems.forEach(x=>cats[x.category||'Khác']=(cats[x.category||'Khác']||0)+1);
+ const max=Math.max(1,...Object.values(cats));
+ const last7=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const key=localParts(d).date;return {label:['CN','T2','T3','T4','T5','T6','T7'][d.getDay()],count:allEntries.filter(x=>x.date===key).length}});
+ const max7=Math.max(1,...last7.map(x=>x.count));
+ root.innerHTML=`<div class="analytics-grid"><div class="analytics-card"><small>Tổng ghi chú</small><strong>${allEntries.length}</strong></div><div class="analytics-card"><small>Tháng này</small><strong>${monthItems.length}</strong></div><div class="analytics-card"><small>Đã hoàn thành</small><strong>${done}</strong></div><div class="analytics-card"><small>Còn theo dõi</small><strong>${pending}</strong></div></div>
+ <div class="chartbox"><b>Hoạt động 7 ngày gần nhất</b>${last7.map(x=>`<div class="chart-row"><span>${x.label}</span><div class="chart-track"><div class="chart-fill" style="width:${x.count/max7*100}%"></div></div><b>${x.count}</b></div>`).join('')}</div>
+ <div class="chartbox"><b>Phân loại công việc trong tháng</b>${Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="chart-row"><span>${escapeHTML(k)}</span><div class="chart-track"><div class="chart-fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join(''):'<p class="meta">Chưa có dữ liệu trong tháng.</p>'}</div>
+ <div class="chartbox"><b>Người liên hệ thường gặp</b><div class="contact-cloud">${top.length?top.map(([k,v])=>`<button class="contact-chip" data-contact="${escapeHTML(k)}">${escapeHTML(k)} · ${v} lần</button>`).join(''):'<span class="meta">Chưa có tên người liên hệ trong ghi chú.</span>'}</div></div>
+ <div class="chartbox"><b>Việc cần chú ý</b><p class="meta">Đang xử lý / chờ phản hồi: <b>${pending}</b> · Quá hạn: <b style="color:#c13c54">${overdue}</b></p><button class="btn secondary" id="showOverdue" type="button">Xem việc quá hạn</button></div>`;
+ root.querySelectorAll('[data-contact]').forEach(b=>b.onclick=()=>{showTab('history');$('search').value=b.dataset.contact;render()});
+ $('showOverdue')?.addEventListener('click',()=>{showTab('history');smartFilter='pending';$('search').value='';render()});
+}
+function askHistory(){
+ const q=normSearch($('askHistory').value.trim());if(!q){$('askAnswer').textContent='Hãy nhập điều bạn muốn tìm.';return}
+ let items=allEntries.slice(),label='Kết quả phù hợp';
+ if(/qua han|tre han/.test(q)){const today=localParts(new Date()).date;items=items.filter(x=>x.followDate&&x.followDate<today&&x.status!=='Đã hoàn thành');label='Công việc quá hạn'}
+ else if(/hom nay/.test(q)){const today=localParts(new Date()).date;items=items.filter(x=>x.date===today);label='Công việc hôm nay'}
+ else if(/tuan truoc|7 ngay|tuan nay/.test(q)){const from=new Date();from.setDate(from.getDate()-7);const key=localParts(from).date;const today=localParts(new Date()).date;items=items.filter(x=>x.date>=key&&x.date<=today);label='Công việc trong 7 ngày gần đây'}
+ else if(/thang truoc/.test(q)){const d=new Date();d.setMonth(d.getMonth()-1);const key=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;items=items.filter(x=>(x.date||'').startsWith(key));label='Công việc tháng trước'}
+ else if(/chua hoan thanh|dang xu ly|cho phan hoi/.test(q)){items=items.filter(x=>x.status!=='Đã hoàn thành');label='Việc chưa hoàn thành'}
+ else if(/co lich hen|lich hen|nhac lai/.test(q)){items=items.filter(x=>!!x.followDate);label='Công việc có lịch hẹn'}
+ const stop=['tim','giup','toi','cho','biet','nhat','ky','cong','viec','nao','ai','o','dau','da','gap','nhung','khach','hang','thang','truoc','tuan','nay','qua','han','hom','nay','co','lich','hen','chua','hoan','thanh','dang','xu','ly'];
+ const tokens=q.split(/\s+/).filter(t=>t.length>2&&!stop.includes(t));
+ if(tokens.length)items=items.filter(x=>tokens.some(t=>normSearch([x.title,x.place,x.person,x.content,x.result,x.followup].join(' ')).includes(t)));
+ $('askAnswer').textContent=`${label}: tìm thấy ${items.length} ghi chú. ${items.slice(0,3).map(x=>`${fmtDate(x.date)} – ${x.title}`).join(' · ')||'Không có kết quả phù hợp.'}`;
+ showTab('history');$('search').value=tokens.join(' ');render();
+}
+$('askBtn')?.addEventListener('click',askHistory);
+$('askHistory')?.addEventListener('keydown',e=>{if(e.key==='Enter')askHistory()});
+function showQuickPreview(parsed){
+ const root=$('quickPreview');if(!root)return;
+ const rows=[['Ngày',parsed.date||'Hôm nay (mặc định)'],['Giờ',parsed.time||'Giờ hiện tại (mặc định)'],['Tiêu đề',parsed.title],['Địa điểm',parsed.place||'Chưa nhận diện'],['Người liên hệ',parsed.person||'Chưa nhận diện'],['Loại công việc',parsed.category],['Tình trạng',parsed.status],['Kết quả',parsed.result||'Chưa nhận diện'],['Việc tiếp theo',parsed.followup||'Chưa nhận diện'],['Ngày nhắc',parsed.followDate||'Chưa nhận diện']];
+ root.innerHTML=`<strong>✓ Bản xem trước thông tin nhận diện</strong><div class="preview-grid">${rows.map(([k,v])=>`<div class="preview-item"><b>${k}:</b> ${escapeHTML(v||'—')}</div>`).join('')}</div><p class="meta">Nội dung gốc sẽ được giữ nguyên. Những mục ghi “Chưa nhận diện” không bị tự suy đoán.</p>`;
+ root.classList.remove('hidden');
+}
+const originalParseQuickReport=parseQuickReport;
+parseQuickReport=function(raw){
+ const p=originalParseQuickReport(raw);if(!p)return p;
+ const s=String(raw).replace(/\r/g,'');
+ const find=(re)=>{const m=s.match(re);return m?m[1].trim().replace(/[.,;]+$/,''):''};
+ if(!p.place)p.place=find(/(?:ở|tại|đến|tới)\s+([^,\n.]{3,65})/i);
+ if(!p.person)p.person=find(/(?:gặp|trao đổi với|liên hệ|gọi cho)\s+(chị|anh|ông|bà|cô|chú|thầy|cô giáo)?\s*([A-ZÀ-Ỹ][\p{L}]+(?:\s+[A-ZÀ-Ỹ][\p{L}]+){0,2})/iu);
+ if(p.person&&/^(chị|anh|ông|bà|cô|chú|thầy)$/i.test(p.person))p.person='';
+ if(!p.followup&&/(gọi lại|liên hệ lại|quay lại|theo dõi|phản hồi|mang .* lại|bổ sung)/i.test(s))p.followup=find(/((?:cần\s+)?(?:gọi lại|liên hệ lại|quay lại|theo dõi|chờ phản hồi)[^.\n]*)/i);
+ if(!p.result&&/(đã tư vấn|đã trao đổi|đã giao|đã gửi|khách chưa|khách đồng ý|khách từ chối)/i.test(s))p.result=find(/((?:đã tư vấn|đã trao đổi|đã giao|đã gửi|khách chưa|khách đồng ý|khách từ chối)[^.\n]*)/i);
+ if(/ngày mai|mai\b|hôm sau/i.test(s)&&!p.followDate){const d=p.date?new Date(p.date+'T12:00:00'):new Date();d.setDate(d.getDate()+1);p.followDate=localParts(d).date}
+ else if(/thứ\s*(hai|2|ba|3|tư|4|năm|5|sáu|6|bảy|7|chủ nhật)/i.test(s)&&!p.followDate){const m=s.match(/thứ\s*(hai|2|ba|3|tư|4|năm|5|sáu|6|bảy|7|chủ nhật)/i);const map={'hai':1,'2':1,'ba':2,'3':2,'tư':3,'4':3,'năm':4,'5':4,'sáu':5,'6':5,'bảy':6,'7':6,'chủ nhật':0};const target=map[m[1].toLowerCase()];const d=p.date?new Date(p.date+'T12:00:00'):new Date();let delta=(target-d.getDay()+7)%7;if(delta===0)delta=7;d.setDate(d.getDate()+delta);p.followDate=localParts(d).date}
+ return p;
+};
+const parseButton=$('parseQuick');
+parseButton?.addEventListener('click',()=>{const p=parseQuickReport($('quickText').value);if(p)showQuickPreview(p)});
+
+(async()=>{try{db=await openDB();if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});updateClock();restoreDraft();setInterval(updateClock,15000);await refresh();const savedTheme=localStorage.getItem('NhatKyTheme');if(savedTheme)applyTheme(savedTheme)}catch(e){alert('Trình duyệt không hỗ trợ lưu dữ liệu cần thiết. Vui lòng mở bằng Safari hoặc Chrome phiên bản mới.')}})();
+</script>
+</body>
+</html>
